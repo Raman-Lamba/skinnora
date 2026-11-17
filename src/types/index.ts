@@ -50,6 +50,7 @@ export interface RetailerOffer {
   deliveryEstimate: string;
   perk?: string;
   isLowest?: boolean;
+  priceSource?: 'sample';
 }
 
 export interface PriceHistoryPoint {
@@ -90,6 +91,7 @@ export interface Product {
   keyHighlights: string[];
   offers: RetailerOffer[];
   priceAnalytics: ProductPriceAnalytics;
+  source?: 'curated' | 'openbeautyfacts';
 }
 
 export interface WishlistItem {
