@@ -22,7 +22,7 @@ const NAV_ITEMS = [
 ];
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400';
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600';
 
 export const Header: React.FC<HeaderProps> = ({
   wishlist,
@@ -43,10 +43,10 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const badge =
-    'absolute -top-0.5 -right-0.5 bg-emerald-400 text-stone-950 text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center';
+    'absolute -top-0.5 -right-0.5 bg-rose-600 text-white text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center';
 
   return (
-    <header className="sticky top-0 z-40 bg-rose-950 text-rose-50">
+    <header className="sticky top-0 z-40 bg-white border-b border-stone-200 text-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6 h-14">
           {/* Wordmark with 3-cell strip mark */}
@@ -56,11 +56,11 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               goCategory('All');
             }}
-            className={`flex items-center gap-2 font-serif text-xl font-bold text-white whitespace-nowrap shrink-0 ${focusRing}`}
+            className={`flex items-center gap-2 font-serif text-xl font-bold text-stone-900 whitespace-nowrap shrink-0 ${focusRing}`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="1" y="7" width="6" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <rect x="9" y="7" width="6" height="10" rx="1.5" fill="#f7b414" />
+              <rect x="9" y="7" width="6" height="10" rx="1.5" fill="#f9a35a" />
               <rect x="17" y="7" width="6" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
             <span>Skinora</span>
@@ -75,8 +75,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => goCategory(category)}
                   className={`whitespace-nowrap shrink-0 transition-colors ${focusRing} ${
                     active
-                      ? 'text-white underline decoration-2 decoration-emerald-400 underline-offset-[6px]'
-                      : 'text-rose-200 hover:text-white'
+                      ? 'text-rose-700 underline decoration-2 decoration-rose-600 underline-offset-[6px]'
+                      : 'text-stone-700 hover:text-rose-700'
                   }`}
                 >
                   {label}
@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
             })}
             <button
               onClick={onOpenPriceScanner}
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 font-semibold text-emerald-300 hover:text-emerald-200 transition-colors ${focusRing}`}
+              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 font-semibold text-rose-700 hover:text-rose-800 transition-colors ${focusRing}`}
             >
               <TrendingDown className="w-4 h-4" />
               <span>Compare a product</span>
@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenPriceScanner}
-              className={`md:hidden p-2 rounded-lg text-emerald-300 hover:bg-rose-900 ${focusRing}`}
+              className={`md:hidden p-2 rounded-lg text-rose-700 hover:bg-rose-50 ${focusRing}`}
               title="Compare any product name or URL"
               aria-label="Compare a product"
             >
@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenVirtualTryOn}
-              className={`flex items-center gap-1.5 p-2 rounded-lg text-sm text-rose-100 hover:bg-rose-900 transition-colors ${focusRing}`}
+              className={`flex items-center gap-1.5 p-2 rounded-lg text-sm text-stone-700 hover:bg-rose-50 transition-colors ${focusRing}`}
               title="Open Camera Virtual Try-On"
               aria-label="Camera Try-On"
             >
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenAiAssistant}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-400 text-stone-950 hover:bg-emerald-300 transition-colors ${focusRing}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition-colors ${focusRing}`}
               title="Skin Match AI"
               aria-label="Skin Match AI"
             >
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenWishlist}
-              className={`relative p-2 rounded-lg text-rose-100 hover:bg-rose-900 transition-colors ${focusRing}`}
+              className={`relative p-2 rounded-lg text-stone-700 hover:bg-rose-50 transition-colors ${focusRing}`}
               title="Saved Items & Price Alerts"
               aria-label="Wishlist and Price Drop Alerts"
             >
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenWishlist}
-              className={`relative p-2 rounded-lg text-rose-100 hover:bg-rose-900 transition-colors ${focusRing}`}
+              className={`relative p-2 rounded-lg text-stone-700 hover:bg-rose-50 transition-colors ${focusRing}`}
               title="Price Drop Notifications"
               aria-label="Notifications"
             >

@@ -314,7 +314,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                         <span className="font-semibold text-rose-800">
                           {product.brand}
                         </span>
-                        <span className="font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded font-mono text-[10px]">
+                        <span className="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded font-mono text-[10px]">
                           {matchScore}% Match
                         </span>
                       </div>
@@ -340,7 +340,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                     <ul className="space-y-0.5">
                       {matchReasons.slice(0, 2).map((r, i) => (
                         <li key={i} className="flex items-center gap-1.5 text-stone-600">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-rose-600 shrink-0" />
                           <span>{r}</span>
                         </li>
                       ))}
@@ -364,15 +364,15 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
             /* Tab 2: AM & PM Regimen Builder */
             <div className="space-y-4 pt-2 border-t border-rose-100">
               {/* AM Routine */}
-              <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200 space-y-3">
-                <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs">
-                  <Sun className="w-4 h-4 text-emerald-700" />
+              <div className="bg-rose-50 rounded-xl p-4 border border-rose-200 space-y-3">
+                <div className="flex items-center gap-2 text-rose-800 font-bold text-xs">
+                  <Sun className="w-4 h-4 text-rose-700" />
                   <span>Morning (AM) Defense & Hydration</span>
                 </div>
 
                 <div className="space-y-2 text-xs">
                   {amCleanserOrSerum && (
-                    <div className="bg-white p-2.5 rounded-lg border border-emerald-100 flex items-center justify-between">
+                    <div className="bg-white p-2.5 rounded-lg border border-rose-100 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 1: Active Serum
@@ -394,7 +394,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                   )}
 
                   {amMoisturizer && (
-                    <div className="bg-white p-2.5 rounded-lg border border-emerald-100 flex items-center justify-between">
+                    <div className="bg-white p-2.5 rounded-lg border border-rose-100 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 2: Barrier Hydration
