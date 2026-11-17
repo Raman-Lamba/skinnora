@@ -4,16 +4,25 @@ import { NotificationAlert, Product } from '../types';
 
 interface NotificationToastProps {
   alert: NotificationAlert | null;
+  notice?: string | null;
   onDismiss: () => void;
   onViewProduct: (productId: string) => void;
 }
 
 export const NotificationToast: React.FC<NotificationToastProps> = ({
   alert,
+  notice,
   onDismiss,
   onViewProduct,
 }) => {
-  if (!alert) return null;
+  if (!alert) {
+    if (!notice) return null;
+    return (
+      <div className="fixed bottom-5 right-5 z-50 max-w-sm w-full animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div className="bg-stone-900 text-white p-4 rounded-xl shadow-xl text-xs font-medium">{notice}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 max-w-sm w-full animate-in fade-in slide-in-from-bottom-5 duration-300">

@@ -13,12 +13,15 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { Product, SkinType, SkinConcern } from '../types';
+import { INITIAL_PRODUCTS } from '../data/mockProducts';
+import { askAdvisor } from '../services/api';
 
 interface AiBeautyAssistantProps {
   isOpen: boolean;
   onClose: () => void;
   products: Product[];
   onSelectProduct: (product: Product) => void;
+  onNotice?: (message: string) => void;
 }
 
 const AVAILABLE_SKIN_TYPES: SkinType[] = [
@@ -45,6 +48,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
   onClose,
   products,
   onSelectProduct,
+  onNotice,
 }) => {
   const [selectedSkinType, setSelectedSkinType] = useState<SkinType>('Oily');
   const [selectedConcerns, setSelectedConcerns] = useState<SkinConcern[]>([
@@ -115,7 +119,29 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
       .sort((a, b) => b.matchScore - a.matchScore);
   }, [products, selectedSkinType, selectedConcerns, customPrompt]);
 
-  const topRecommendations = scoredProducts.slice(0, 4);
+  // Advisor picks are only shown while the inputs still match what was asked.
+  const [aiPicks, setAiPicks] = useState<{ key: string; summary: string; productIds: string[] } | null>(null);
+  const inputKey = JSON.stringify([selectedSkinType, selectedConcerns, customPrompt]);
+
+  const topRecommendations = useMemo(() => {
+    if (aiPicks?.key !== inputKey) return scoredProducts.slice(0, 4);
+    const picked = aiPicks.productIds
+      .map((id) => INITIAL_PRODUCTS.find((p) => p.id === id))
+      .filter((p): p is Product => !!p)
+      .map((product, i) => {
+        const base = scoredProducts.find((sp) => sp.product.id === product.id);
+        const inStock = product.offers.filter((o) => o.inStock);
+        const lowestOffer = base?.lowestOffer ?? (inStock.length ? inStock : product.offers)
+          .reduce((m, o) => (o.price < m.price ? o : m));
+        return {
+          product,
+          matchScore: base?.matchScore ?? 80,
+          matchReasons: [...(i === 0 ? [aiPicks.summary] : []), ...(base?.matchReasons ?? [])],
+          lowestOffer,
+        };
+      });
+    return picked.length ? picked : scoredProducts.slice(0, 4);
+  }, [aiPicks, inputKey, scoredProducts]);
 
   // AM & PM Routines
   const amCleanserOrSerum = scoredProducts.find(
@@ -137,9 +163,13 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
   const handleCustomSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
-    }, 400);
+    askAdvisor({ skinType: selectedSkinType, concerns: selectedConcerns, prompt: customPrompt.trim() || undefined })
+      .then((r) => setAiPicks({ key: inputKey, summary: r.summary, productIds: r.productIds }))
+      .catch(() => {
+        setAiPicks(null);
+        onNotice?.('AI advisor offline: showing rule-based picks');
+      })
+      .finally(() => setIsGenerating(false));
   };
 
   if (!isOpen) return null;

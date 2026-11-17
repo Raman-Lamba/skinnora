@@ -22,12 +22,24 @@ import {
 } from './types';
 import {
   getWishlist,
+  saveWishlist,
   toggleWishlist,
   updateTargetPrice,
   getNotifications,
+  saveNotifications,
   simulatePriceDropAlert,
   dismissNotification,
 } from './services/storageService';
+import {
+  fetchWishlist,
+  putWishlist,
+  deleteWishlist,
+  fetchNotifications,
+  simulateAlert,
+  dismissAlert,
+} from './services/api';
+
+const OFFLINE_NOTE = 'Working offline: changes saved on this device';
 import { SlidersHorizontal, Sparkles, AlertCircle, RotateCcw } from 'lucide-react';
 
 export default function App() {
@@ -87,9 +99,24 @@ export default function App() {
   const [notifications, setNotifications] = useState<NotificationAlert[]>([]);
   const [activeToastAlert, setActiveToastAlert] = useState<NotificationAlert | null>(null);
 
+  const [notice, setNotice] = useState<string | null>(null);
+
   useEffect(() => {
-    setWishlist(getWishlist());
-    setNotifications(getNotifications());
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 4000);
+    return () => clearTimeout(t);
+  }, [notice]);
+
+  const offlineNote = () => setNotice(OFFLINE_NOTE);
+
+  // API first (mirrored into localStorage); on any failure use the local copy.
+  useEffect(() => {
+    fetchWishlist()
+      .then((w) => { saveWishlist(w); setWishlist(w); })
+      .catch(() => { setWishlist(getWishlist()); offlineNote(); });
+    fetchNotifications()
+      .then((n) => { saveNotifications(n); setNotifications(n); })
+      .catch(() => setNotifications(getNotifications()));
   }, []);
 
   // Unique brands
@@ -191,27 +218,57 @@ export default function App() {
   }, [products, filters]);
 
   // Wishlist handlers
-  const handleToggleWishlist = (productId: string) => {
-    const updated = toggleWishlist(productId);
-    setWishlist(updated);
+  const handleToggleWishlist = async (productId: string, targetPrice?: number) => {
+    try {
+      const exists = wishlist.some((item) => item.productId === productId);
+      const updated = exists ? await deleteWishlist(productId) : await putWishlist(productId, targetPrice);
+      saveWishlist(updated);
+      setWishlist(updated);
+    } catch {
+      setWishlist(toggleWishlist(productId, targetPrice));
+      offlineNote();
+    }
   };
 
-  const handleUpdateTargetPrice = (productId: string, newTarget: number) => {
-    const updated = updateTargetPrice(productId, newTarget);
-    setWishlist(updated);
+  const handleUpdateTargetPrice = async (productId: string, newTarget: number) => {
+    try {
+      const updated = await putWishlist(productId, newTarget);
+      saveWishlist(updated);
+      setWishlist(updated);
+    } catch {
+      setWishlist(updateTargetPrice(productId, newTarget));
+      offlineNote();
+    }
   };
 
   // Price Drop Simulation handler
-  const handleSimulateDrop = (specificProductId?: string) => {
-    const alert = simulatePriceDropAlert(specificProductId);
-    setNotifications(getNotifications());
-    setWishlist(getWishlist());
-    setActiveToastAlert(alert);
+  const handleSimulateDrop = async (specificProductId?: string) => {
+    try {
+      const alert = await simulateAlert(specificProductId);
+      const [n, w] = await Promise.all([fetchNotifications(), fetchWishlist()]);
+      saveNotifications(n);
+      saveWishlist(w);
+      setNotifications(n);
+      setWishlist(w);
+      setActiveToastAlert(alert);
+    } catch {
+      const alert = simulatePriceDropAlert(specificProductId);
+      setNotifications(getNotifications());
+      setWishlist(getWishlist());
+      setActiveToastAlert(alert);
+      offlineNote();
+    }
   };
 
-  const handleDismissNotification = (id: string) => {
-    const updated = dismissNotification(id);
-    setNotifications(updated);
+  const handleDismissNotification = async (id: string) => {
+    try {
+      const updated = await dismissAlert(id);
+      saveNotifications(updated);
+      setNotifications(updated);
+    } catch {
+      setNotifications(dismissNotification(id));
+      offlineNote();
+    }
   };
 
   const isCurrentProductWishlisted = selectedProduct
@@ -374,7 +431,7 @@ export default function App() {
                     product={product}
                     onSelect={(p) => setSelectedProduct(p)}
                     isWishlisted={wishlist.some((item) => item.productId === product.id)}
-                    onToggleWishlist={handleToggleWishlist}
+                    onToggleWishlist={(id) => handleToggleWishlist(id)}
                     onOpenVirtualTryOn={handleOpenVirtualTryOn}
                   />
                 ))}
@@ -390,7 +447,7 @@ export default function App() {
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
           isWishlisted={isCurrentProductWishlisted}
-          onToggleWishlist={handleToggleWishlist}
+          onToggleWishlist={(id) => handleToggleWishlist(id)}
           targetPrice={currentWishlistItem?.targetAlertPrice ?? 500}
           onUpdateTargetPrice={handleUpdateTargetPrice}
           onSimulatePriceDrop={(pid) => handleSimulateDrop(pid)}
@@ -404,7 +461,7 @@ export default function App() {
         onClose={() => setIsWishlistOpen(false)}
         wishlist={wishlist}
         products={products}
-        onRemoveItem={handleToggleWishlist}
+        onRemoveItem={(id) => handleToggleWishlist(id)}
         onUpdateTargetPrice={handleUpdateTargetPrice}
         onSelectProduct={(p) => setSelectedProduct(p)}
         notifications={notifications}
@@ -418,11 +475,13 @@ export default function App() {
         onClose={() => setIsAiAssistantOpen(false)}
         products={products}
         onSelectProduct={(p) => setSelectedProduct(p)}
+        onNotice={setNotice}
       />
 
       {/* Floating Price Drop Toast Notification */}
       <NotificationToast
         alert={activeToastAlert}
+        notice={notice}
         onDismiss={() => setActiveToastAlert(null)}
         onViewProduct={(productId) => {
           const found = products.find((p) => p.id === productId);
@@ -438,7 +497,7 @@ export default function App() {
         initialProduct={tryOnProduct}
         initialShade={tryOnShade}
         onSelectProduct={(p) => setSelectedProduct(p)}
-        onToggleWishlist={handleToggleWishlist}
+        onToggleWishlist={(id) => handleToggleWishlist(id)}
         isWishlisted={(pid) => wishlist.some((item) => item.productId === pid)}
       />
 
@@ -448,11 +507,11 @@ export default function App() {
         onClose={() => setIsPriceScannerOpen(false)}
         catalog={products}
         onAddProductToCatalog={handleAddProductToCatalog}
-        onAddToWishlist={(product, targetPrice) => {
-          const updated = toggleWishlist(product.id, targetPrice);
-          setWishlist(updated);
+        onAddToWishlist={async (product, targetPrice) => {
+          await handleToggleWishlist(product.id, targetPrice);
           handleSimulateDrop(product.id);
         }}
+        onNotice={setNotice}
         onOpenVirtualTryOn={(product) => {
           handleOpenVirtualTryOn(product);
         }}

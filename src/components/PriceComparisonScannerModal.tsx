@@ -23,6 +23,7 @@ import {
   ScannedOffer,
   StoreName,
 } from '../types';
+import { scanProduct } from '../services/api';
 import {
   compareProductPrices,
   POPULAR_SCAN_SAMPLES,
@@ -37,6 +38,7 @@ interface PriceComparisonScannerModalProps {
   onAddToWishlist: (product: Product, targetPrice?: number) => void;
   onOpenVirtualTryOn?: (product: Product) => void;
   initialQuery?: string;
+  onNotice?: (message: string) => void;
 }
 
 export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalProps> = ({
@@ -47,6 +49,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
   onAddToWishlist,
   onOpenVirtualTryOn,
   initialQuery = '',
+  onNotice,
 }) => {
   const [inputQuery, setInputQuery] = useState(initialQuery);
   const [isScanning, setIsScanning] = useState(false);
@@ -83,7 +86,13 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
     await new Promise((r) => setTimeout(r, 220));
 
     try {
-      const result = await compareProductPrices(q, catalog);
+      let result: ScannedProductComparison;
+      try {
+        result = await scanProduct(q);
+      } catch {
+        onNotice?.('Working offline: changes saved on this device');
+        result = await compareProductPrices(q, catalog);
+      }
       setComparisonResult(result);
       setCustomAlertPrice(Math.round((result.lowestOffer.effectivePriceWithCoupon ?? result.lowestOffer.price) * 0.95));
     } catch {
