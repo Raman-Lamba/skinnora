@@ -10,8 +10,6 @@ interface HeaderProps {
   onOpenVirtualTryOn?: () => void;
   onOpenPriceScanner?: () => void;
   activeNav: string;
-  setActiveNav: (nav: string) => void;
-  onSelectCategory: (cat: string) => void;
 }
 
 const NAV_ITEMS = [
@@ -32,15 +30,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenVirtualTryOn,
   onOpenPriceScanner,
   activeNav,
-  setActiveNav,
-  onSelectCategory,
 }) => {
   const unreadAlerts = notifications.filter((n) => !n.read).length;
-
-  const goCategory = (category: string) => {
-    setActiveNav('catalog');
-    onSelectCategory(category);
-  };
 
   const badge =
     'absolute -top-0.5 -right-0.5 bg-rose-600 text-white text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center';
@@ -51,11 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between gap-6 h-14">
           {/* Wordmark with 3-cell strip mark */}
           <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              goCategory('All');
-            }}
+            href="#/"
             className={`flex items-center gap-2 font-serif text-xl font-bold text-stone-900 whitespace-nowrap shrink-0 ${focusRing}`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -68,11 +55,12 @@ export const Header: React.FC<HeaderProps> = ({
 
           <nav className="hidden md:flex items-center gap-6 text-sm">
             {NAV_ITEMS.map(({ label, category }) => {
-              const active = activeNav === 'catalog' && category === 'All';
+              const active = activeNav === category;
               return (
-                <button
+                <a
                   key={category}
-                  onClick={() => goCategory(category)}
+                  href={category === 'All' ? '#/' : `#/${category.toLowerCase()}`}
+                  aria-current={active ? 'page' : undefined}
                   className={`whitespace-nowrap shrink-0 transition-colors ${focusRing} ${
                     active
                       ? 'text-rose-700 underline decoration-2 decoration-rose-600 underline-offset-[6px]'
@@ -80,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   {label}
-                </button>
+                </a>
               );
             })}
             <button

@@ -41,6 +41,8 @@ import {
   dismissAlert,
 } from './services/api';
 
+const CATEGORY_SLUGS: (ProductCategory | 'All')[] = ['Skincare', 'Lipsticks', 'Serums', 'Makeup', 'Haircare', 'Personal Hygiene'];
+const slugOf = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
 const OFFLINE_NOTE = 'Working offline: changes saved on this device';
 import { SlidersHorizontal, Sparkles, AlertCircle, RotateCcw } from 'lucide-react';
 
@@ -60,6 +62,28 @@ export default function App() {
     inStockOnly: false,
     sortBy: 'lowestPrice',
   });
+
+  // Each category is its own page (#/skincare, #/lipsticks, #/serums); hash and filter stay in sync.
+  const catFromHash = () => {
+    const slug = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+    return CATEGORY_SLUGS.find((c) => slugOf(c) === slug) ?? 'All';
+  };
+  useEffect(() => {
+    const onHash = () => {
+      const cat = catFromHash();
+      setFilters((prev) => (prev.category === cat ? prev : { ...prev, category: cat, searchQuery: '' }));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    onHash();
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    if (catFromHash() !== filters.category) {
+      window.location.hash = filters.category === 'All' ? '#/' : `#/${slugOf(filters.category)}`;
+    }
+  }, [filters.category]);
+  const isCategoryPage = filters.category !== 'All';
 
   // Curated products first, then Open Beauty Facts pages as the user scrolls.
   const debouncedQuery = useDebounced(filters.searchQuery.trim().slice(0, 60), 400);
@@ -82,7 +106,6 @@ export default function App() {
   const [scannerInitialQuery, setScannerInitialQuery] = useState('');
   const [tryOnProduct, setTryOnProduct] = useState<Product | null>(null);
   const [tryOnShade, setTryOnShade] = useState<ShadeOption | null>(null);
-  const [activeNav, setActiveNav] = useState('catalog');
 
   const handleOpenVirtualTryOn = (prod?: Product, shade?: ShadeOption) => {
     if (prod) {
@@ -320,18 +343,20 @@ export default function App() {
         onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
         onOpenVirtualTryOn={() => handleOpenVirtualTryOn()}
         onOpenPriceScanner={() => handleOpenPriceScanner()}
-        activeNav={activeNav}
-        setActiveNav={setActiveNav}
-        onSelectCategory={(cat) =>
-          setFilters((prev) => ({
-            ...prev,
-            category: cat as ProductCategory | 'All',
-          }))
-        }
+        activeNav={filters.category}
       />
 
-      {/* Hero Showcase with Search & Fast Filters */}
-      <Hero
+      {/* Category pages get a plain title; the home page keeps the hero */}
+      {isCategoryPage && (
+        <section className="bg-white border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <a href="#/" className="text-xs font-semibold text-rose-700 hover:underline">← All products</a>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">{filters.category}</h1>
+            <p className="text-sm text-stone-600 mt-1">Compare prices across Nykaa, Sephora, Dot &amp; Key and Myntra.</p>
+          </div>
+        </section>
+      )}
+      {!isCategoryPage && <Hero
         searchQuery={filters.searchQuery}
         setSearchQuery={(query) => setFilters((prev) => ({ ...prev, searchQuery: query }))}
         selectedCategory={filters.category}
@@ -348,7 +373,7 @@ export default function App() {
         allProducts={products}
         onOpenVirtualTryOn={() => handleOpenVirtualTryOn()}
         onOpenPriceScanner={handleOpenPriceScanner}
-      />
+      />}
 
       {/* Main Catalog Section */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
