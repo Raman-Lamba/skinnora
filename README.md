@@ -1,20 +1,26 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Skinora
 
-# Run and deploy your AI Studio app
+Compare beauty and skincare prices across Nykaa, Sephora, Dot & Key and Myntra, track price history, and get alerts when a price reaches your target.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/0a87111f-cbd9-4926-89bf-c2550fd9f584
+Prerequisites: Node.js.
 
-## Run Locally
+1. `npm install --legacy-peer-deps`
+2. Optional, for the AI advisor: put `GEMINI_API_KEY=your-key` in `.env.local`. The key is read only by the server and is never sent to the browser. Without it the advisor falls back to rule-based picks.
+3. `npm run dev` starts one server on http://localhost:3000 that serves both the site and the `/api` routes.
 
-**Prerequisites:**  Node.js
+Other scripts: `npm test` (API tests), `npm run lint` (type check), `npm run build`, `npm start` (serves the built `dist/`).
 
+Environment: `PORT` (default 3000), `SKINORA_DB_PATH` (default `server/data/db.json`).
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## API
+
+`GET /api/health`, `GET /api/products`, `GET /api/products/:id`, wishlist (`GET`, `PUT`, `DELETE /api/wishlist/...`), notifications (`GET`, `POST /simulate`, `DELETE`), `POST /api/scan`, `POST /api/advisor`. Every user route needs an `x-user-id` header (a UUID the browser creates and keeps).
+
+## Limits
+
+- `x-user-id` only separates one browser's data from another's. It is not login.
+- Data is saved in a JSON file, so run a single server instance only.
+- Products and prices are mock data in `src/data/mockProducts.ts`, not live store prices.
+- If the API is unreachable the site keeps working from localStorage on that device.
