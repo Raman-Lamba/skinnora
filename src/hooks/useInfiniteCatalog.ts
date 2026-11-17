@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Product, ProductCategory } from '../types';
 import { fetchCatalog } from '../services/api';
 
+const MAX_EXTRA = 18;
+
 export function useDebounced<T>(value: T, ms: number): T {
   const [v, setV] = useState(value);
   useEffect(() => {
@@ -22,6 +24,7 @@ export function useInfiniteCatalog({ category, q }: { category?: ProductCategory
   const page = useRef(0);
   const busy = useRef(false);
   const done = useRef(false);
+  const itemsRef = useRef<Product[]>([]);
   const filters = useRef({ category, q });
   filters.current = { category, q };
 
@@ -36,9 +39,14 @@ export function useInfiniteCatalog({ category, q }: { category?: ProductCategory
         if (g !== gen.current) return;
         if (r.degraded) { setError('Catalog unavailable right now.'); return; }
         page.current = r.page;
-        done.current = !r.hasMore;
-        setHasMore(r.hasMore);
-        setItems((prev) => [...prev, ...r.items.filter((i) => !prev.some((p) => p.id === i.id))]);
+        const prev = itemsRef.current;
+        const next = [...prev, ...r.items.filter((i) => !prev.some((p) => p.id === i.id))].slice(0, MAX_EXTRA);
+        itemsRef.current = next;
+        // The front page stops at ~30 products (12 curated + MAX_EXTRA).
+        const more = r.hasMore && next.length < MAX_EXTRA;
+        done.current = !more;
+        setHasMore(more);
+        setItems(next);
       })
       .catch(() => { if (g === gen.current) setError('Could not load more products.'); })
       .finally(() => {
@@ -54,6 +62,7 @@ export function useInfiniteCatalog({ category, q }: { category?: ProductCategory
     page.current = 0;
     busy.current = false;
     done.current = false;
+    itemsRef.current = [];
     setItems([]);
     setHasMore(true);
     loadMore();
