@@ -67,9 +67,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   };
 
   const content = (
-    <div className="space-y-6 text-xs text-stone-700">
+    <div className="divide-y divide-stone-200 text-xs text-stone-700 [&>*]:py-4 [&>:first-child]:pt-0 [&>:last-child]:pb-0">
       {/* Header & Reset */}
-      <div className="flex items-center justify-between pb-3 border-b border-rose-100">
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Filter className="w-4 h-4 text-rose-600" />
           <span className="font-bold text-sm text-stone-900">Filters</span>
@@ -86,7 +86,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Sort By Selector */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Sort Results By
         </label>
         <select
@@ -97,7 +97,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               sortBy: e.target.value as FilterState['sortBy'],
             }))
           }
-          className="w-full bg-white border border-rose-200 rounded-lg p-2 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"
+          className="w-full bg-white border border-stone-300 rounded-lg p-2 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"
         >
           <option value="lowestPrice">Lowest Available Price</option>
           <option value="discount">Biggest Discount %</option>
@@ -108,7 +108,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Category Filter */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Category
         </label>
         <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
@@ -118,12 +118,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               onClick={() => setFilters((prev) => ({ ...prev, category: cat }))}
               className={`w-full text-left px-2.5 py-1.5 rounded-md flex items-center justify-between transition-colors ${
                 filters.category === cat
-                  ? 'bg-rose-50 text-rose-800 font-semibold'
+                  ? 'bg-rose-700 text-white font-semibold'
                   : 'hover:bg-stone-50 text-stone-600'
               }`}
             >
               <span>{cat}</span>
-              {filters.category === cat && <Check className="w-3 h-3 text-rose-600" />}
+              {filters.category === cat && <Check className="w-3 h-3 text-white" />}
             </button>
           ))}
         </div>
@@ -131,7 +131,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Retailer Filter */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Preferred Store
         </label>
         <div className="grid grid-cols-2 gap-1.5">
@@ -141,8 +141,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               onClick={() => setFilters((prev) => ({ ...prev, selectedStore: store }))}
               className={`p-2 rounded-lg text-center border transition-all text-xs ${
                 filters.selectedStore === store
-                  ? 'bg-rose-600 text-white border-rose-600 font-semibold shadow-xs'
-                  : 'bg-white hover:bg-rose-50/50 text-stone-700 border-rose-100'
+                  ? 'bg-rose-700 text-white border-rose-700 font-semibold'
+                  : 'bg-white hover:border-rose-400 text-stone-700 border-stone-300'
               }`}
             >
               {store}
@@ -153,7 +153,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Brand Filter */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Brand
         </label>
         <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
@@ -161,12 +161,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             onClick={() => setFilters((prev) => ({ ...prev, brand: 'All' }))}
             className={`w-full text-left px-2.5 py-1.5 rounded-md flex items-center justify-between transition-colors ${
               filters.brand === 'All'
-                ? 'bg-rose-50 text-rose-800 font-semibold'
+                ? 'bg-rose-700 text-white font-semibold'
                 : 'hover:bg-stone-50 text-stone-600'
             }`}
           >
             <span>All Brands</span>
-            {filters.brand === 'All' && <Check className="w-3 h-3 text-rose-600" />}
+            {filters.brand === 'All' && <Check className="w-3 h-3 text-white" />}
           </button>
           {availableBrands.map((brand) => (
             <button
@@ -174,12 +174,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               onClick={() => setFilters((prev) => ({ ...prev, brand }))}
               className={`w-full text-left px-2.5 py-1.5 rounded-md flex items-center justify-between transition-colors ${
                 filters.brand === brand
-                  ? 'bg-rose-50 text-rose-800 font-semibold'
+                  ? 'bg-rose-700 text-white font-semibold'
                   : 'hover:bg-stone-50 text-stone-600'
               }`}
             >
               <span>{brand}</span>
-              {filters.brand === brand && <Check className="w-3 h-3 text-rose-600" />}
+              {filters.brand === brand && <Check className="w-3 h-3 text-white" />}
             </button>
           ))}
         </div>
@@ -188,10 +188,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       {/* Max Price Range Slider */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider">
+          <label className="text-sm font-semibold text-stone-900">
             Max Price:
           </label>
-          <span className="font-mono font-bold text-rose-700 text-xs">
+          <span className="font-mono font-bold text-stone-900 text-xs">
             ₹{filters.priceRange[1].toLocaleString('en-IN')}
           </span>
         </div>
@@ -218,7 +218,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Skin Type Filter */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Skin Type Suitability
         </label>
         <div className="flex flex-wrap gap-1.5">
@@ -228,8 +228,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               onClick={() => setFilters((prev) => ({ ...prev, skinType: st }))}
               className={`px-2.5 py-1 rounded-md text-[11px] transition-colors border ${
                 filters.skinType === st
-                  ? 'bg-rose-100 text-rose-900 border-rose-300 font-semibold'
-                  : 'bg-white hover:bg-stone-50 text-stone-600 border-stone-200'
+                  ? 'bg-rose-700 text-white border-rose-700 font-semibold'
+                  : 'bg-white hover:border-rose-400 text-stone-700 border-stone-300'
               }`}
             >
               {st}
@@ -240,7 +240,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Skin Concern Filter */}
       <div className="space-y-2">
-        <label className="font-semibold text-stone-800 text-[11px] uppercase tracking-wider block">
+        <label className="text-sm font-semibold text-stone-900 block">
           Target Skin Concern
         </label>
         <div className="flex flex-wrap gap-1.5">
@@ -250,8 +250,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               onClick={() => setFilters((prev) => ({ ...prev, concern: c }))}
               className={`px-2 py-1 rounded-md text-[11px] transition-colors border ${
                 filters.concern === c
-                  ? 'bg-rose-100 text-rose-900 border-rose-300 font-semibold'
-                  : 'bg-white hover:bg-stone-50 text-stone-600 border-stone-200'
+                  ? 'bg-rose-700 text-white border-rose-700 font-semibold'
+                  : 'bg-white hover:border-rose-400 text-stone-700 border-stone-300'
               }`}
             >
               {c}
@@ -261,7 +261,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       </div>
 
       {/* In-Stock Only Toggle */}
-      <div className="pt-2 border-t border-rose-100">
+      <div className="">
         <label className="flex items-center gap-2 cursor-pointer select-none">
           <input
             type="checkbox"
@@ -285,14 +285,14 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar (Permanent) */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-white rounded-2xl border border-rose-100 p-5 shadow-xs h-fit sticky top-24">
+      <aside className="hidden lg:block w-64 shrink-0 bg-white rounded-xl border border-stone-200 p-5 h-fit sticky top-24">
         {content}
       </aside>
 
       {/* Mobile Modal Drawer */}
       {isOpenMobile && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex justify-end"
+          className="lg:hidden fixed inset-0 z-50 bg-stone-900/60 flex justify-end"
           onClick={onCloseMobile}
         >
           <div
@@ -300,7 +300,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-rose-100 mb-4">
+              <div className="flex items-center justify-between pb-4 border-b border-stone-200 mb-4">
                 <span className="font-bold text-stone-900 text-base">Filter Catalog</span>
                 <button
                   onClick={onCloseMobile}
@@ -312,10 +312,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               {content}
             </div>
 
-            <div className="pt-6 border-t border-rose-100 mt-6">
+            <div className="pt-6 border-t border-stone-200 mt-6">
               <button
                 onClick={onCloseMobile}
-                className="w-full py-2.5 bg-rose-600 text-white font-semibold text-xs rounded-xl shadow-xs"
+                className="w-full py-2.5 bg-rose-700 text-white font-semibold text-xs rounded-lg"
               >
                 Show {totalMatches} Results
               </button>

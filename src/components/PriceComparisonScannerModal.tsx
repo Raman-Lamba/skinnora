@@ -115,39 +115,39 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
   const getStoreAccent = (storeName: StoreName) => {
     switch (storeName) {
       case 'Nykaa':
-        return { bg: 'bg-[#E80071]', text: 'text-[#E80071]', lightBg: 'bg-pink-50' };
+        return { bg: 'bg-rose-700', text: 'text-rose-700', lightBg: 'bg-rose-50' };
       case 'Myntra':
-        return { bg: 'bg-[#FF3F6C]', text: 'text-[#FF3F6C]', lightBg: 'bg-rose-50' };
+        return { bg: 'bg-rose-600', text: 'text-rose-600', lightBg: 'bg-rose-50' };
       case 'Amazon':
-        return { bg: 'bg-[#FF9900]', text: 'text-amber-700', lightBg: 'bg-amber-50' };
+        return { bg: 'bg-stone-700', text: 'text-stone-700', lightBg: 'bg-stone-100' };
       case 'Tira':
-        return { bg: 'bg-[#7E22CE]', text: 'text-purple-700', lightBg: 'bg-purple-50' };
+        return { bg: 'bg-stone-600', text: 'text-stone-600', lightBg: 'bg-stone-100' };
       case 'Sephora':
         return { bg: 'bg-stone-900', text: 'text-stone-900', lightBg: 'bg-stone-100' };
       case 'Dot & Key':
-        return { bg: 'bg-teal-700', text: 'text-teal-700', lightBg: 'bg-teal-50' };
+        return { bg: 'bg-rose-800', text: 'text-rose-800', lightBg: 'bg-rose-50' };
       case 'Official Store':
       default:
-        return { bg: 'bg-blue-600', text: 'text-blue-600', lightBg: 'bg-blue-50' };
+        return { bg: 'bg-stone-500', text: 'text-stone-500', lightBg: 'bg-stone-100' };
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/70 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-rose-100 overflow-hidden my-auto animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/50 overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white rounded-xl shadow-xl overflow-hidden my-auto animate-in zoom-in-95 duration-200">
         {/* Header Bar */}
-        <div className="relative px-6 py-5 bg-gradient-to-r from-rose-900 via-rose-800 to-stone-900 text-white flex items-center justify-between">
+        <div className="relative px-6 py-5 bg-rose-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-rose-300">
+            <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-rose-200">
               <TrendingDown className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-rose-300">
+              <div className="flex items-center gap-2 text-xs font-medium text-rose-200">
                 <span>Universal Price Comparison Engine</span>
                 <span aria-hidden="true">·</span>
                 <span>6 Top Beauty Stores</span>
               </div>
-              <h2 className="text-xl font-serif font-bold text-white tracking-tight">
+              <h2 className="text-xl font-serif font-semibold text-white">
                 Compare Product Name or URL
               </h2>
             </div>
@@ -156,7 +156,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors border border-white/15"
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
             aria-label="Close price scanner"
           >
             <X className="w-5 h-5" />
@@ -164,7 +164,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
         </div>
 
         {/* Input Bar & Search Controls */}
-        <div className="p-6 bg-stone-50/70 border-b border-rose-100/70">
+        <div className="p-6 bg-stone-50/70 border-b border-stone-200">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -172,7 +172,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
             }}
             className="flex flex-col sm:flex-row gap-2.5 items-stretch"
           >
-            <div className="relative flex-1 flex items-center bg-white rounded-2xl border border-stone-300 focus-within:border-rose-500 focus-within:ring-2 focus-within:ring-rose-100 shadow-xs transition-all">
+            <div className="relative flex-1 flex items-center bg-white rounded-xl border border-stone-300 focus-within:border-rose-600 focus-within:ring-2 focus-within:ring-rose-100 transition-all">
               <Search className="w-5 h-5 text-stone-400 ml-4 shrink-0" />
               <input
                 type="text"
@@ -212,7 +212,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
             <button
               type="submit"
               disabled={isScanning || !inputQuery.trim()}
-              className="px-6 py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 disabled:opacity-50 text-white rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 shrink-0 active:scale-98"
+              className="px-6 py-3.5 bg-rose-700 hover:bg-rose-800 disabled:opacity-50 text-white rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shrink-0 active:scale-98"
             >
               {isScanning ? (
                 <>
@@ -236,7 +236,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 key={sample.label}
                 type="button"
                 onClick={() => handleScan(sample.query)}
-                className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-rose-300 hover:text-rose-700 transition-colors shadow-2xs"
+                className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-rose-300 hover:text-rose-700 transition-colors"
               >
                 {sample.label}
               </button>
@@ -253,7 +253,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 <ShoppingBag className="w-6 h-6 text-rose-600" />
               </div>
             </div>
-            <h3 className="text-lg font-serif font-bold text-stone-900 mb-1">
+            <h3 className="text-lg font-serif font-semibold text-stone-900 mb-1">
               Cross-Referencing Multi-Store Beauty Feeds
             </h3>
             <p className="text-sm text-rose-600 font-medium animate-pulse max-w-md">
@@ -266,21 +266,21 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
         {!isScanning && comparisonResult && (
           <div className="p-6 space-y-6 max-h-[65vh] overflow-y-auto">
             {/* WINNER VERDICT BANNER */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-900 via-teal-900 to-stone-950 text-white p-6 shadow-xl border border-emerald-500/30">
+            <div className="relative rounded-xl overflow-hidden bg-rose-900 text-white p-6">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-xl">
-                  <div className="flex items-center gap-2 text-xs font-bold tracking-wide uppercase text-emerald-300">
+                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                     <span>Best Price Verified</span>
                     <span aria-hidden="true">·</span>
                     <span>Cheapest Store: {comparisonResult.bestStoreName}</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-white leading-tight">
                     {comparisonResult.verdictTitle}
                   </h3>
 
-                  <p className="text-sm text-emerald-100/90 leading-relaxed">
+                  <p className="text-sm text-rose-100 leading-relaxed">
                     {comparisonResult.verdictReason}
                   </p>
 
@@ -310,8 +310,8 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 {/* Primary Buy Action */}
                 <div className="flex flex-col items-stretch sm:items-end gap-3 w-full md:w-auto shrink-0">
                   <div className="text-right hidden sm:block">
-                    <span className="text-xs text-emerald-200/80 block">Lowest checkout price:</span>
-                    <span className="text-3xl font-serif font-extrabold text-white">
+                    <span className="text-xs text-rose-200 block">Lowest checkout price:</span>
+                    <span className="text-3xl font-mono font-semibold text-white">
                       ₹{comparisonResult.lowestOffer.effectivePriceWithCoupon ?? comparisonResult.lowestOffer.price}
                     </span>
                   </div>
@@ -320,7 +320,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                     href={comparisonResult.lowestOffer.productUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-stone-950 rounded-2xl font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition-all active:scale-98"
+                    className="w-full sm:w-auto px-6 py-3.5 bg-emerald-400 hover:bg-emerald-300 text-stone-950 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                   >
                     <span>Buy on {comparisonResult.bestStoreName} (Cheapest)</span>
                     <ExternalLink className="w-4 h-4" />
@@ -330,7 +330,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                     <button
                       type="button"
                       onClick={() => handleCopyCoupon(comparisonResult.recommendedCoupon!)}
-                      className="text-xs text-emerald-200 hover:text-white flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+                      className="text-xs text-rose-100 hover:text-white flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
                     >
                       {copiedCoupon === comparisonResult.recommendedCoupon ? (
                         <>
@@ -350,12 +350,12 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
             </div>
 
             {/* PRODUCT SUMMARY BAR & ACTION SHORTCUTS */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
               <div className="flex items-center gap-3.5">
                 <img
                   src={comparisonResult.product.imageURL}
                   alt={comparisonResult.product.title}
-                  className="w-14 h-14 rounded-xl object-cover border border-stone-200 shadow-xs"
+                  className="w-14 h-14 rounded-xl object-cover border border-stone-200"
                 />
                 <div>
                   <div className="flex items-center gap-2 text-xs text-stone-500 font-medium">
@@ -380,7 +380,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                       onOpenVirtualTryOn(comparisonResult.product);
                       onClose();
                     }}
-                    className="flex-1 sm:flex-none px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
+                    className="flex-1 sm:flex-none px-3 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>Try On with Camera</span>
@@ -391,7 +391,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                   type="button"
                   onClick={handleSaveToCatalog}
                   disabled={addedToCatalog}
-                  className={`flex-1 sm:flex-none px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 border ${
+                  className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5 border ${
                     addedToCatalog
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                       : 'bg-white text-stone-800 border-stone-300 hover:bg-stone-50'
@@ -415,7 +415,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
             {/* FULL MULTI-STORE PRICE COMPARISON MATRIX */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h4 className="text-sm font-serif font-bold text-stone-900">
+                <h4 className="text-sm font-serif font-semibold text-stone-900">
                   All 6 Stores Ranked by Final Cost (Lowest First)
                 </h4>
                 <span className="text-xs text-stone-500">
@@ -434,16 +434,16 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                   return (
                     <div
                       key={offer.storeName}
-                      className={`relative flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-2xl border transition-all ${
+                      className={`relative flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl border transition-colors ${
                         isLowest
-                          ? 'bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-400 shadow-sm'
+                          ? 'bg-emerald-50 border-emerald-400'
                           : 'bg-white border-stone-200 hover:border-stone-300'
                       }`}
                     >
                       {/* Left: Store Branding & Verification */}
                       <div className="flex items-center gap-3.5 mb-2 sm:mb-0">
                         <div
-                          className={`w-10 h-10 rounded-xl ${accent.bg} text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0`}
+                          className={`w-10 h-10 rounded-lg ${accent.bg} text-white flex items-center justify-center font-bold text-sm shrink-0`}
                         >
                           {offer.storeName.charAt(0)}
                         </div>
@@ -454,7 +454,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                               {offer.storeName}
                             </span>
                             {isLowest && (
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950 text-[10px] font-bold">
                                 Lowest Price
                               </span>
                             )}
@@ -482,7 +482,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                       <div className="flex items-center justify-between sm:justify-end gap-5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-200">
                         <div className="text-left sm:text-right">
                           <div className="flex items-baseline gap-2">
-                            <span className="text-lg font-bold text-stone-900 font-serif">
+                            <span className="text-lg font-semibold text-stone-900 font-mono">
                               ₹{finalCost}
                             </span>
                             {offer.mrp > finalCost && (
@@ -490,7 +490,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                                 ₹{offer.mrp}
                               </span>
                             )}
-                            <span className="text-xs font-semibold text-emerald-700">
+                            <span className="text-xs font-semibold text-emerald-800">
                               {offer.discountPercent}% off
                             </span>
                           </div>
@@ -509,9 +509,9 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                           href={offer.productUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs ${
+                          className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                             isLowest
-                              ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                              ? 'bg-emerald-400 hover:bg-emerald-300 text-stone-950'
                               : 'bg-stone-900 hover:bg-stone-800 text-white'
                           }`}
                         >
@@ -526,9 +526,9 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
             </div>
 
             {/* PRICE DROP ALERT SETUP CARD */}
-            <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-rose-700 text-white flex items-center justify-center shrink-0">
                   <Bell className="w-4 h-4" />
                 </div>
                 <div>
@@ -557,8 +557,8 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                   disabled={alertSaved}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                     alertSaved
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-rose-600 hover:bg-rose-700 text-white'
+                      ? 'bg-emerald-400 text-stone-950'
+                      : 'bg-rose-700 hover:bg-rose-800 text-white'
                   }`}
                 >
                   {alertSaved ? 'Alert Active ✓' : 'Set Alert'}
@@ -571,11 +571,11 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
         {/* Empty Search Prompt */}
         {!isScanning && !comparisonResult && (
           <div className="py-12 px-6 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100 shadow-xs">
+            <div className="w-14 h-14 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center mx-auto border border-rose-100">
               <TrendingDown className="w-7 h-7" />
             </div>
             <div className="max-w-md mx-auto">
-              <h3 className="text-lg font-serif font-bold text-stone-900 mb-1">
+              <h3 className="text-lg font-serif font-semibold text-stone-900 mb-1">
                 Never Overpay for Cosmetics Again
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed">

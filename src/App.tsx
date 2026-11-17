@@ -223,7 +223,7 @@ export default function App() {
     : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F9] text-stone-800">
+    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-800">
       {/* Top Header */}
       <Header
         wishlist={wishlist}
@@ -278,9 +278,9 @@ export default function App() {
           {/* Results Grid Area */}
           <div className="flex-1 w-full min-w-0">
             {/* Top Toolbar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-rose-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-base text-stone-900">
+                <span className="font-serif text-2xl font-semibold text-stone-900">
                   {filteredProducts.length} Products Found
                 </span>
                 {filters.category !== 'All' && (
@@ -305,7 +305,7 @@ export default function App() {
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
                   onClick={() => setIsMobileFilterOpen(true)}
-                  className="lg:hidden px-3 py-1.5 bg-white border border-rose-200 rounded-lg text-xs font-semibold text-stone-700 flex items-center gap-1.5 shadow-2xs"
+                  className="lg:hidden px-3 py-1.5 bg-white border border-stone-300 rounded-lg text-xs font-semibold text-stone-700 flex items-center gap-1.5"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-rose-600" />
                   <span>Filters</span>
@@ -321,7 +321,7 @@ export default function App() {
                         sortBy: e.target.value as FilterState['sortBy'],
                       }))
                     }
-                    className="bg-white border border-rose-200 rounded-lg py-1.5 px-2 text-xs font-medium text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500 shadow-2xs"
+                    className="bg-white border border-stone-300 rounded-lg py-1.5 px-2 text-xs font-medium text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"
                   >
                     <option value="lowestPrice">Lowest Price</option>
                     <option value="discount">Highest Discount</option>
@@ -334,7 +334,7 @@ export default function App() {
 
             {/* Empty State */}
             {filteredProducts.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-rose-100 p-12 text-center space-y-4 shadow-xs">
+              <div className="bg-white rounded-xl border border-stone-200 p-12 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
                   <AlertCircle className="w-6 h-6" />
                 </div>
@@ -359,15 +359,15 @@ export default function App() {
                       sortBy: 'lowestPrice',
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold rounded-lg transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reset All Filters</span>
+                  <span>Reset filters</span>
                 </button>
               </div>
             ) : (
               /* Product Grid */
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}

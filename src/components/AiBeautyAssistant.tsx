@@ -146,17 +146,17 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex justify-end"
+      className="fixed inset-0 z-50 bg-stone-950/50 flex justify-end"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between overflow-hidden"
+        className="w-full max-w-lg bg-white h-full shadow-xl flex flex-col justify-between overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 border-b border-rose-100 bg-gradient-to-r from-rose-50/80 to-pink-50/50 flex items-center justify-between">
+        <div className="p-5 border-b border-rose-100 bg-rose-50 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -207,7 +207,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
           {/* Step 1: Skin Type Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-stone-800 uppercase tracking-wider block">
+            <label className="text-xs font-bold text-stone-800 block">
               1. Your Skin Type
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -217,7 +217,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                   onClick={() => setSelectedSkinType(type)}
                   className={`py-2 px-2.5 rounded-lg text-xs font-medium border text-center transition-all ${
                     selectedSkinType === type
-                      ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                      ? 'bg-rose-600 text-white border-rose-600'
                       : 'bg-white text-stone-700 border-rose-100 hover:bg-rose-50/50'
                   }`}
                 >
@@ -230,7 +230,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
           {/* Step 2: Skin Concerns Multi-Select */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <label className="font-bold text-stone-800 uppercase tracking-wider">
+              <label className="font-bold text-stone-800">
                 2. Key Skin Concerns
               </label>
               <span className="text-[11px] text-stone-400">
@@ -246,7 +246,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                     onClick={() => toggleConcern(concern)}
                     className={`py-1.5 px-3 rounded-lg text-xs font-medium border transition-all ${
                       isSelected
-                        ? 'bg-rose-100 text-rose-900 border-rose-300 font-semibold shadow-2xs'
+                        ? 'bg-rose-100 text-rose-900 border-rose-300 font-semibold'
                         : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
@@ -259,7 +259,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
 
           {/* Step 3: Natural Language Query */}
           <form onSubmit={handleCustomSearch} className="space-y-1.5">
-            <label className="text-xs font-bold text-stone-800 uppercase tracking-wider block">
+            <label className="text-xs font-bold text-stone-800 block">
               3. Ask Specific Concern or Ingredient (Optional)
             </label>
             <div className="relative flex items-center">
@@ -283,7 +283,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
           {activeRoutineView === 'recommendations' ? (
             <div className="space-y-3 pt-2 border-t border-rose-100">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                <span className="text-xs font-bold text-stone-900">
                   Top Recommended Formulations
                 </span>
                 <span className="text-[11px] text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
@@ -294,7 +294,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
               {topRecommendations.map(({ product, matchScore, matchReasons, lowestOffer }) => (
                 <div
                   key={product.id}
-                  className="bg-white rounded-xl border border-rose-100 p-3.5 space-y-2 hover:shadow-sm transition-all"
+                  className="bg-white rounded-xl border border-rose-100 p-3.5 space-y-2 transition-all"
                 >
                   <div className="flex gap-3 items-start">
                     <img
@@ -311,7 +311,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between text-[11px] mb-0.5">
-                        <span className="font-semibold text-rose-800 uppercase">
+                        <span className="font-semibold text-rose-800">
                           {product.brand}
                         </span>
                         <span className="font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded font-mono text-[10px]">
@@ -364,17 +364,17 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
             /* Tab 2: AM & PM Regimen Builder */
             <div className="space-y-4 pt-2 border-t border-rose-100">
               {/* AM Routine */}
-              <div className="bg-gradient-to-r from-amber-50/60 to-rose-50/40 rounded-xl p-4 border border-amber-200/60 space-y-3">
-                <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
-                  <Sun className="w-4 h-4 text-amber-600" />
+              <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs">
+                  <Sun className="w-4 h-4 text-emerald-700" />
                   <span>Morning (AM) Defense & Hydration</span>
                 </div>
 
                 <div className="space-y-2 text-xs">
                   {amCleanserOrSerum && (
-                    <div className="bg-white p-2.5 rounded-lg border border-amber-100 flex items-center justify-between">
+                    <div className="bg-white p-2.5 rounded-lg border border-emerald-100 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-stone-400 uppercase font-semibold block">
+                        <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 1: Active Serum
                         </span>
                         <span className="font-semibold text-stone-800">
@@ -394,9 +394,9 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                   )}
 
                   {amMoisturizer && (
-                    <div className="bg-white p-2.5 rounded-lg border border-amber-100 flex items-center justify-between">
+                    <div className="bg-white p-2.5 rounded-lg border border-emerald-100 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-stone-400 uppercase font-semibold block">
+                        <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 2: Barrier Hydration
                         </span>
                         <span className="font-semibold text-stone-800">
@@ -418,8 +418,8 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
               </div>
 
               {/* PM Routine */}
-              <div className="bg-gradient-to-r from-indigo-50/50 to-rose-50/40 rounded-xl p-4 border border-indigo-200/60 space-y-3">
-                <div className="flex items-center gap-2 text-indigo-950 font-bold text-xs uppercase tracking-wider">
+              <div className="bg-stone-50 rounded-xl p-4 border border-stone-200 space-y-3">
+                <div className="flex items-center gap-2 text-stone-900 font-bold text-xs">
                   <Moon className="w-4 h-4 text-indigo-600" />
                   <span>Night (PM) Cell Renewal & Repair</span>
                 </div>
@@ -428,7 +428,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                   {pmTreatment && (
                     <div className="bg-white p-2.5 rounded-lg border border-indigo-100 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-stone-400 uppercase font-semibold block">
+                        <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 1: Night Clarification
                         </span>
                         <span className="font-semibold text-stone-800">
@@ -450,7 +450,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
                   {pmRepair && (
                     <div className="bg-white p-2.5 rounded-lg border border-indigo-100 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-stone-400 uppercase font-semibold block">
+                        <span className="text-[10px] text-stone-400 font-semibold block">
                           Step 2: Deep Lipid Seal
                         </span>
                         <span className="font-semibold text-stone-800">
@@ -481,7 +481,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-semibold shadow-xs"
+            className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-semibold"
           >
             Done
           </button>

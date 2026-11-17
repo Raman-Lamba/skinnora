@@ -58,14 +58,14 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
 
   // Color schemes for stores
   const storeColors: Record<StoreName | 'lowest', string> = {
-    Nykaa: '#E80071',
-    Sephora: '#1C1917',
-    'Dot & Key': '#0D9488',
-    Myntra: '#FF3F6C',
+    Nykaa: '#14795e',
+    Sephora: '#28312f',
+    'Dot & Key': '#66736f',
+    Myntra: '#8d9a98',
     Amazon: '#F59E0B',
     Tira: '#8B5CF6',
     'Official Store': '#2563EB',
-    lowest: '#059669',
+    lowest: '#f7b414',
   };
 
   // Genuine Discount Verification Engine
@@ -121,9 +121,9 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-rose-100 p-5 sm:p-6 space-y-6">
+    <div className="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-6">
       {/* Tab Header & Time Period Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rose-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-serif font-bold text-stone-900 text-lg">
@@ -139,13 +139,13 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
         </div>
 
         {/* 30d / 90d Segmented Button */}
-        <div className="inline-flex p-1 bg-rose-50/80 rounded-xl border border-rose-200/80 self-start sm:self-auto shadow-2xs">
+        <div className="inline-flex p-1 bg-stone-100 rounded-lg border border-stone-200 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setTimeRange('30')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
               timeRange === '30'
-                ? 'bg-white text-rose-700 shadow-xs'
+                ? 'bg-white text-rose-700'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -157,7 +157,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             onClick={() => setTimeRange('90')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
               timeRange === '90'
-                ? 'bg-white text-rose-700 shadow-xs'
+                ? 'bg-white text-rose-700'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
@@ -169,20 +169,20 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
 
       {/* Genuine Discount Verification Card */}
       <div
-        className={`rounded-2xl p-4 sm:p-5 border flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+        className={`rounded-xl p-4 sm:p-5 border flex flex-col md:flex-row md:items-center justify-between gap-4 ${
           verificationData.verdictType === 'all_time_low'
-            ? 'bg-gradient-to-r from-emerald-50 via-teal-50/50 to-white border-emerald-200'
+            ? 'bg-emerald-50 border-emerald-200'
             : verificationData.verdictType === 'genuine_discount'
-            ? 'bg-gradient-to-r from-emerald-50/70 via-rose-50/30 to-white border-emerald-200'
+            ? 'bg-emerald-50 border-emerald-200'
             : verificationData.verdictType === 'moderate'
-            ? 'bg-gradient-to-r from-sky-50/70 via-stone-50/50 to-white border-sky-200'
-            : 'bg-gradient-to-r from-amber-50/70 via-stone-50/50 to-white border-amber-200'
+            ? 'bg-stone-50 border-stone-200'
+            : 'bg-stone-50 border-stone-300'
         }`}
       >
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center gap-1 ${verificationData.badgeStyle}`}
+              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1 ${verificationData.badgeStyle}`}
             >
               {verificationData.verdictType === 'all_time_low' && <Award className="w-3.5 h-3.5 text-emerald-700" />}
               {verificationData.verdictType === 'genuine_discount' && <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />}
@@ -207,8 +207,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
         </div>
 
         {/* Authenticity Score Visual Meter */}
-        <div className="bg-white/90 p-3.5 rounded-xl border border-rose-100 shadow-2xs shrink-0 flex flex-col items-center justify-center min-w-[130px]">
-          <span className="text-[10px] uppercase font-bold text-stone-500 tracking-wider">
+        <div className="bg-white p-3.5 rounded-lg border border-stone-200 shrink-0 flex flex-col items-center justify-center min-w-[130px]">
+          <span className="text-[10px] font-bold text-stone-500">
             Deal Reliability
           </span>
           <div className="flex items-baseline gap-1 my-0.5">
@@ -225,8 +225,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
 
       {/* 4-Metric Breakdown Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-[#FFFBFB] rounded-xl p-3.5 border border-rose-100">
-          <span className="text-[11px] text-stone-500 block uppercase tracking-wider font-semibold">
+        <div className="bg-white rounded-lg p-3.5 border border-stone-200">
+          <span className="text-[11px] text-stone-500 block font-semibold">
             Current Lowest Price
           </span>
           <div className="flex items-baseline gap-1 mt-1">
@@ -239,8 +239,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
           </span>
         </div>
 
-        <div className="bg-emerald-50/60 rounded-xl p-3.5 border border-emerald-100">
-          <span className="text-[11px] text-emerald-800 block uppercase tracking-wider font-semibold">
+        <div className="bg-emerald-50 rounded-lg p-3.5 border border-emerald-100">
+          <span className="text-[11px] text-emerald-800 block font-semibold">
             All-Time Record Low
           </span>
           <div className="flex items-baseline gap-1 mt-1">
@@ -253,8 +253,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
           </span>
         </div>
 
-        <div className="bg-stone-50/80 rounded-xl p-3.5 border border-stone-200/70">
-          <span className="text-[11px] text-stone-500 block uppercase tracking-wider font-semibold">
+        <div className="bg-stone-50 rounded-lg p-3.5 border border-stone-200">
+          <span className="text-[11px] text-stone-500 block font-semibold">
             {timeRange}d Historical Average
           </span>
           <div className="flex items-baseline gap-1 mt-1">
@@ -267,8 +267,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
           </span>
         </div>
 
-        <div className="bg-rose-50/60 rounded-xl p-3.5 border border-rose-100">
-          <span className="text-[11px] text-rose-800 block uppercase tracking-wider font-semibold">
+        <div className="bg-rose-50 rounded-lg p-3.5 border border-rose-100">
+          <span className="text-[11px] text-rose-800 block font-semibold">
             Verified Net Savings
           </span>
           <div className="flex items-baseline gap-1 mt-1">
@@ -293,65 +293,65 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
         <button
           type="button"
           onClick={() => toggleStore('lowest')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 shadow-2xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
             visibleStores.lowest
               ? 'bg-emerald-50 text-emerald-800 border-emerald-300 ring-1 ring-emerald-200'
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#f7b414]" />
           <span>Lowest Daily Price</span>
         </button>
 
         <button
           type="button"
           onClick={() => toggleStore('Nykaa')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 shadow-2xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
             visibleStores.Nykaa
-              ? 'bg-pink-50 text-pink-800 border-pink-300 ring-1 ring-pink-200'
+              ? 'bg-rose-50 text-rose-800 border-rose-300 ring-1 ring-rose-200'
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E80071]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#14795e]" />
           <span>Nykaa</span>
         </button>
 
         <button
           type="button"
           onClick={() => toggleStore('Sephora')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 shadow-2xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
             visibleStores.Sephora
               ? 'bg-stone-100 text-stone-900 border-stone-300 ring-1 ring-stone-200'
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-stone-900" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28312f]" />
           <span>Sephora</span>
         </button>
 
         <button
           type="button"
           onClick={() => toggleStore('Dot & Key')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 shadow-2xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
             visibleStores['Dot & Key']
-              ? 'bg-teal-50 text-teal-800 border-teal-300 ring-1 ring-teal-200'
+              ? 'bg-stone-100 text-stone-800 border-stone-300 ring-1 ring-stone-200'
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-teal-600" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#66736f]" />
           <span>Dot &amp; Key</span>
         </button>
 
         <button
           type="button"
           onClick={() => toggleStore('Myntra')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 shadow-2xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
             visibleStores.Myntra
-              ? 'bg-rose-50 text-rose-800 border-rose-300 ring-1 ring-rose-200'
+              ? 'bg-stone-100 text-stone-800 border-stone-300 ring-1 ring-stone-200'
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF3F6C]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#8d9a98]" />
           <span>Myntra</span>
         </button>
       </div>
@@ -360,17 +360,17 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
       <div className="h-72 sm:h-80 w-full pt-2">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 15, right: 15, left: -15, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3E8E8" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9dfde" />
             <XAxis
               dataKey="date"
               tickLine={false}
-              axisLine={{ stroke: '#F3E8E8' }}
-              tick={{ fontSize: 11, fill: '#78716C' }}
+              axisLine={{ stroke: '#d9dfde' }}
+              tick={{ fontSize: 11, fill: '#66736f' }}
             />
             <YAxis
               tickLine={false}
-              axisLine={{ stroke: '#F3E8E8' }}
-              tick={{ fontSize: 11, fill: '#78716C' }}
+              axisLine={{ stroke: '#d9dfde' }}
+              tick={{ fontSize: 11, fill: '#66736f' }}
               tickFormatter={(value) => `₹${value}`}
               domain={['auto', 'auto']}
             />
@@ -378,10 +378,10 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               content={({ active, payload, label }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="bg-white/95 backdrop-blur-md border border-rose-200 p-3.5 rounded-xl shadow-lg text-xs space-y-2 min-w-[170px]">
-                      <div className="flex items-center justify-between border-b border-rose-100 pb-1.5 font-bold text-stone-900">
+                    <div className="bg-white border border-stone-200 p-3.5 rounded-lg text-xs space-y-2 min-w-[170px]">
+                      <div className="flex items-center justify-between border-b border-stone-200 pb-1.5 font-bold text-stone-900">
                         <span>{label}</span>
-                        <span className="text-[10px] text-rose-600 font-semibold uppercase">Pricing Feed</span>
+                        <span className="text-[10px] text-rose-600 font-semibold">Pricing Feed</span>
                       </div>
                       {payload.map((entry, idx) => (
                         <div key={idx} className="flex items-center justify-between gap-4">
@@ -413,13 +413,13 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             {/* Reference Line: All-Time Record Low */}
             <ReferenceLine
               y={analytics.allTimeLow}
-              stroke="#059669"
+              stroke="#f7b414"
               strokeDasharray="4 4"
               strokeWidth={1.5}
               label={{
                 value: `Record Low: ₹${analytics.allTimeLow}`,
                 position: 'top',
-                fill: '#059669',
+                fill: '#a86d00',
                 fontSize: 10,
                 fontWeight: 600,
               }}
@@ -428,13 +428,13 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             {/* Reference Line: Time Period Average */}
             <ReferenceLine
               y={currentAvg}
-              stroke="#A8A29E"
+              stroke="#8d9a98"
               strokeDasharray="3 3"
               strokeWidth={1.25}
               label={{
                 value: `${timeRange}d Avg: ₹${currentAvg}`,
                 position: 'bottom',
-                fill: '#78716C',
+                fill: '#66736f',
                 fontSize: 10,
               }}
             />
@@ -497,7 +497,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
       </div>
 
       {/* Footer Insight & Disclaimer */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-500 pt-3 border-t border-rose-100/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-500 pt-3 border-t border-stone-200">
         <div className="flex items-center gap-1.5">
           <Info className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           <span>Historical prices verified via retailer API logs and web snapshots over the past 90 days.</span>

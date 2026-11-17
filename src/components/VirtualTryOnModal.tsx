@@ -551,12 +551,12 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-0 sm:p-3 md:p-6 select-none animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 overflow-hidden bg-black/95 flex items-center justify-center p-0 sm:p-3 md:p-6 select-none animate-in fade-in duration-200"
       onClick={onClose}
     >
       {/* SNAPCHAT FULL-FRAME AR VIEWPORT */}
       <div
-        className="relative bg-black w-full max-w-lg md:max-w-xl h-full sm:h-[94vh] sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-white/10"
+        className="relative bg-black w-full max-w-lg md:max-w-xl h-full sm:h-[94vh] sm:rounded-3xl shadow-xl overflow-hidden flex flex-col border border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
         {/* White Shutter Flash */}
@@ -603,14 +603,14 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
           {/* Ring Light Ambient Glow Halo */}
           {ringLightActive && (
             <div
-              className="absolute inset-0 pointer-events-none z-15 shadow-[inset_0_0_90px_rgba(255,235,215,0.45)] border-4 border-amber-200/20"
+              className="absolute inset-0 pointer-events-none z-15  border-4 border-white/20"
               style={{ mixBlendMode: 'screen' }}
             />
           )}
 
           {/* Camera Connecting Overlay */}
           {cameraConnecting && (
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center gap-3 z-30 text-white text-center p-4">
+            <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-3 z-30 text-white text-center p-4">
               <div className="w-12 h-12 rounded-full border-3 border-rose-500 border-t-transparent animate-spin" />
               <p className="text-sm font-bold text-rose-200">Connecting Snapchat Lens...</p>
               <p className="text-xs text-stone-400">Please tap Allow if prompted for camera permission</p>
@@ -619,7 +619,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
 
           {/* Camera Error / Permission Blocked Card */}
           {!cameraActive && cameraError && (
-            <div className="absolute inset-x-5 top-16 z-30 bg-stone-900/95 border border-rose-500/80 p-4 rounded-2xl text-white text-xs shadow-2xl space-y-3 animate-in fade-in">
+            <div className="absolute inset-x-5 top-16 z-30 bg-stone-900/95 border border-rose-500/80 p-4 rounded-2xl text-white text-xs space-y-3 animate-in fade-in">
               <div className="flex items-start gap-2.5">
                 <Info className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                 <div>
@@ -631,7 +631,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 <button
                   type="button"
                   onClick={() => requestCameraAccess()}
-                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs shadow-md transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Retry Camera</span>
@@ -936,17 +936,17 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
           {isSplitMode && (
             <>
               <div
-                className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_15px_rgba(255,255,255,0.9)] pointer-events-none z-30"
+                className="absolute top-0 bottom-0 w-1 bg-white pointer-events-none z-30"
                 style={{ left: `${splitPosition}%` }}
               >
                 <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white text-stone-900 font-extrabold text-xs flex items-center justify-center shadow-2xl border-2 border-stone-900">
                   ⇔
                 </div>
               </div>
-              <div className="absolute top-16 left-4 bg-black/70 backdrop-blur-md text-[10px] font-bold text-white px-2.5 py-1 rounded-full uppercase tracking-wider z-30 border border-white/20">
+              <div className="absolute top-16 left-4 bg-black/70 text-[10px] font-bold text-white px-2.5 py-1 rounded-full z-30 border border-white/20">
                 {activeMode === 'foundation' ? activeFoundationShade.name : activeLipShade.name}
               </div>
-              <div className="absolute top-16 right-4 bg-black/70 backdrop-blur-md text-[10px] font-bold text-stone-300 px-2.5 py-1 rounded-full uppercase tracking-wider z-30 border border-white/20">
+              <div className="absolute top-16 right-4 bg-black/70 text-[10px] font-bold text-stone-300 px-2.5 py-1 rounded-full z-30 border border-white/20">
                 Natural Bare
               </div>
               <input
@@ -967,19 +967,19 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20 shadow-lg"
+                className="w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs shadow-lg">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 text-white text-xs">
                 <span
                   className={`w-2 h-2 rounded-full ${
                     useCamera && cameraActive && isFaceDetected
                       ? 'bg-emerald-400 animate-ping'
                       : useCamera && cameraActive
-                      ? 'bg-amber-400'
+                      ? 'bg-rose-400'
                       : 'bg-rose-400'
                   }`}
                 />
@@ -998,7 +998,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={toggleFlipCamera}
-                className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20 shadow-lg"
+                className="w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20"
                 title="Flip Camera / Switch to Model"
               >
                 <FlipHorizontal className="w-4 h-4" />
@@ -1007,9 +1007,9 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={() => setRingLightActive((prev) => !prev)}
-                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-all border shadow-lg ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all border ${
                   ringLightActive
-                    ? 'bg-amber-500 text-stone-950 border-amber-300 font-bold'
+                    ? 'bg-rose-400 text-stone-950 border-rose-300 font-bold'
                     : 'bg-black/60 text-white border-white/20'
                 }`}
                 title="Studio Ring Light Filter"
@@ -1020,7 +1020,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={() => setBeautyFilterActive((prev) => !prev)}
-                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-all border shadow-lg ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all border ${
                   beautyFilterActive
                     ? 'bg-rose-600 text-white border-rose-400'
                     : 'bg-black/60 text-white border-white/20'
@@ -1033,7 +1033,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSplitMode((prev) => !prev)}
-                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-all border shadow-lg ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all border ${
                   isSplitMode
                     ? 'bg-rose-600 text-white border-rose-400'
                     : 'bg-black/60 text-white border-white/20'
@@ -1047,7 +1047,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowMeshWireframe((prev) => !prev)}
-                  className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-all border shadow-lg ${
+                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all border ${
                     showMeshWireframe
                       ? 'bg-sky-500 text-white border-sky-300'
                       : 'bg-black/60 text-white border-white/20'
@@ -1062,7 +1062,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 <button
                   type="button"
                   onClick={switchToModel}
-                  className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20 shadow-lg"
+                  className="w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-all border border-white/20"
                   title="Switch to HD Beauty Models"
                 >
                   <User className="w-4 h-4" />
@@ -1071,7 +1071,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 <button
                   type="button"
                   onClick={() => requestCameraAccess()}
-                  className="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-600 to-pink-600 text-white flex items-center justify-center shadow-lg animate-pulse"
+                  className="w-10 h-10 rounded-full bg-rose-700 text-white flex items-center justify-center animate-pulse"
                   title="Return to Camera"
                 >
                   <Camera className="w-4 h-4" />
@@ -1081,15 +1081,15 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
           </div>
 
           {/* 4. SNAPCHAT BOTTOM AR HUD OVERLAY */}
-          <div className="absolute bottom-0 inset-x-0 p-4 pb-6 z-40 flex flex-col items-center gap-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent pointer-events-none">
+          <div className="absolute bottom-0 inset-x-0 p-4 pb-6 z-40 flex flex-col items-center gap-3 bg-black/80 pointer-events-none">
             {/* CATEGORY / MODE SELECTOR (LIPS vs FOUNDATION vs FULL GLAM) */}
-            <div className="pointer-events-auto flex items-center p-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs shadow-xl">
+            <div className="pointer-events-auto flex items-center p-1 rounded-full bg-black/75 border border-white/20 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveMode('foundation')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeMode === 'foundation'
-                    ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md'
+                    ? 'bg-rose-700 text-white'
                     : 'text-stone-300 hover:text-white'
                 }`}
               >
@@ -1101,7 +1101,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 onClick={() => setActiveMode('lips')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeMode === 'lips'
-                    ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-md'
+                    ? 'bg-rose-700 text-white'
                     : 'text-stone-300 hover:text-white'
                 }`}
               >
@@ -1113,7 +1113,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 onClick={() => setActiveMode('fullGlam')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeMode === 'fullGlam'
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md'
+                    ? 'bg-rose-700 text-white'
                     : 'text-stone-300 hover:text-white'
                 }`}
               >
@@ -1122,9 +1122,9 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
             </div>
 
             {/* Active Shade & Undertone Chip */}
-            <div className="pointer-events-auto flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs shadow-xl animate-in zoom-in-95">
+            <div className="pointer-events-auto flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 border border-white/20 text-white text-xs animate-in zoom-in-95">
               <span
-                className="w-3.5 h-3.5 rounded-full border border-white/40 shadow-xs"
+                className="w-3.5 h-3.5 rounded-full border border-white/40"
                 style={{
                   backgroundColor:
                     activeMode === 'foundation' ? activeFoundationShade.hex : activeLipShade.hex,
@@ -1133,7 +1133,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <span className="font-bold text-xs">
                 {activeMode === 'foundation' ? activeFoundationShade.name : activeLipShade.name}
               </span>
-              <span className="text-[10px] text-amber-300 font-mono font-semibold uppercase">
+              <span className="text-[10px] text-rose-300 font-mono font-semibold">
                 {activeMode === 'foundation'
                   ? `${activeFoundationShade.undertone} • ${activeFoundationShade.depth}`
                   : activeLipShade.code || lipFinish}
@@ -1144,7 +1144,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
             <div className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto py-0.5">
               {activeMode === 'foundation' ? (
                 <>
-                  <span className="text-[10px] text-stone-400 font-bold uppercase mr-1">Coverage:</span>
+                  <span className="text-[10px] text-stone-400 font-bold mr-1">Coverage:</span>
                   {[
                     { label: 'Sheer Tint', val: 40 },
                     { label: 'Medium Build', val: 65 },
@@ -1156,7 +1156,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                       onClick={() => setCoverageIntensity(cov.val)}
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all ${
                         coverageIntensity === cov.val
-                          ? 'bg-white text-stone-950 font-bold shadow-md'
+                          ? 'bg-white text-stone-950 font-bold'
                           : 'bg-black/60 text-stone-300 border border-white/15 hover:bg-black/80'
                       }`}
                     >
@@ -1170,9 +1170,9 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                     key={f}
                     type="button"
                     onClick={() => setLipFinish(f)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                       lipFinish === f
-                        ? 'bg-white text-stone-950 shadow-lg scale-105'
+                        ? 'bg-white text-stone-950 scale-105'
                         : 'bg-black/60 text-stone-300 border border-white/15 hover:bg-black/80'
                     }`}
                   >
@@ -1197,12 +1197,12 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                         <div
                           className={`relative rounded-full transition-all duration-200 flex items-center justify-center ${
                             isSelected
-                              ? 'w-14 h-14 ring-4 ring-amber-400 ring-offset-2 ring-offset-black scale-110 shadow-[0_0_20px_rgba(251,191,36,0.7)]'
+                              ? 'w-14 h-14 ring-4 ring-rose-400 ring-offset-2 ring-offset-black scale-110'
                               : 'w-11 h-11 border-2 border-white/40 opacity-85 hover:opacity-100 hover:scale-105'
                           }`}
                           style={{ backgroundColor: shade.hex }}
                         >
-                          <span className="text-[10px] font-mono font-bold text-stone-900 drop-shadow-xs">
+                          <span className="text-[10px] font-mono font-bold text-stone-900">
                             {shade.code}
                           </span>
                         </div>
@@ -1221,13 +1221,13 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                         <div
                           className={`relative rounded-full transition-all duration-200 flex items-center justify-center ${
                             isSelected
-                              ? 'w-14 h-14 ring-4 ring-white ring-offset-2 ring-offset-black scale-110 shadow-[0_0_20px_rgba(255,255,255,0.7)]'
+                              ? 'w-14 h-14 ring-4 ring-white ring-offset-2 ring-offset-black scale-110'
                               : 'w-11 h-11 border-2 border-white/40 opacity-85 hover:opacity-100 hover:scale-105'
                           }`}
                           style={{ backgroundColor: shade.hex }}
                         >
                           {isSelected && (
-                            <div className="w-3.5 h-3.5 rounded-full bg-white shadow-xs animate-pulse" />
+                            <div className="w-3.5 h-3.5 rounded-full bg-white animate-pulse" />
                           )}
                         </div>
                       </button>
@@ -1240,11 +1240,11 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowProductDrawer((prev) => !prev)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white text-xs transition-all text-left shadow-lg"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs transition-all text-left"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-rose-300" />
                 <div className="min-w-0 max-w-[110px]">
-                  <span className="block text-[10px] font-bold text-rose-300 uppercase leading-none truncate">
+                  <span className="block text-[10px] font-bold text-rose-300 leading-none truncate">
                     {selectedProduct.brand}
                   </span>
                   <span className="block text-[11px] font-semibold text-white truncate">
@@ -1261,7 +1261,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 className="group relative w-18 h-18 rounded-full border-4 border-white flex items-center justify-center p-1 shadow-2xl transition-transform active:scale-90"
                 title="Snap Look"
               >
-                <div className="w-full h-full rounded-full bg-white transition-all group-hover:scale-95 group-active:scale-90 shadow-inner flex items-center justify-center">
+                <div className="w-full h-full rounded-full bg-white transition-all group-hover:scale-95 group-active:scale-90 flex items-center justify-center">
                   <Camera className="w-6 h-6 text-stone-900" />
                 </div>
               </button>
@@ -1270,7 +1270,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 href={lowestOffer.productUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-lg"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition-all"
               >
                 <span>Buy</span>
                 <ExternalLink className="w-3 h-3" />
@@ -1307,7 +1307,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                   onClick={() => setDrawerCategoryFilter(tab)}
                   className={`px-3 py-1 rounded-full transition-colors ${
                     drawerCategoryFilter === tab
-                      ? 'bg-rose-600 text-white shadow-xs'
+                      ? 'bg-rose-600 text-white'
                       : 'bg-white/10 text-stone-300 hover:bg-white/20'
                   }`}
                 >
@@ -1343,7 +1343,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                     }}
                     className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                       isSelected
-                        ? 'border-rose-500 bg-rose-950/40 ring-1 ring-rose-500 shadow-md'
+                        ? 'border-rose-500 bg-rose-950/40 ring-1 ring-rose-500'
                         : 'border-white/10 bg-white/5 hover:bg-white/10'
                     }`}
                   >
@@ -1355,7 +1355,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                         className="w-10 h-10 object-contain rounded-xl bg-white p-1 shrink-0"
                       />
                       <div className="min-w-0">
-                        <span className="text-[10px] font-bold text-rose-400 uppercase block">
+                        <span className="text-[10px] font-bold text-rose-400 block">
                           {p.brand}
                         </span>
                         <span className="text-xs font-semibold text-white truncate block">
@@ -1380,8 +1380,8 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
 
         {/* 6. SNAPSHOT PREVIEW CARD DIALOG (SNAPCHAT SAVED LOOK) */}
         {capturedSnapshot && (
-          <div className="absolute inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in zoom-in-95">
-            <div className="bg-stone-900 border border-white/20 rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl text-white">
+          <div className="absolute inset-0 z-50 bg-black/90 flex items-center justify-center p-4 animate-in zoom-in-95">
+            <div className="bg-stone-900 border border-white/20 rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-xl text-white">
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-rose-400" />
@@ -1418,7 +1418,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                   download={`skinora-snap-${(activeMode === 'foundation' ? activeFoundationShade.name : activeLipShade.name)
                     .toLowerCase()
                     .replace(/\s+/g, '-')}.png`}
-                  className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-md transition-colors"
+                  className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>Save Snap</span>

@@ -17,14 +17,14 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
 
   return (
     <div className="fixed bottom-5 right-5 z-50 max-w-sm w-full animate-in fade-in slide-in-from-bottom-5 duration-300">
-      <div className="bg-stone-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-stone-800 space-y-2.5">
+      <div className="bg-stone-900 text-white p-4 rounded-xl shadow-xl space-y-2.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-full bg-stone-800 text-emerald-400 flex items-center justify-center shrink-0">
               <TrendingDown className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">
+              <span className="text-xs font-bold text-emerald-400 block">
                 Price Drop Alert!
               </span>
               <span className="text-xs text-stone-300">
@@ -59,7 +59,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
               onViewProduct(alert.productId);
               onDismiss();
             }}
-            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold text-xs transition-colors flex items-center gap-1 shadow-xs"
+            className="px-3 py-1.5 bg-emerald-400 hover:bg-emerald-300 text-stone-950 rounded-lg font-semibold text-xs transition-colors flex items-center gap-1"
           >
             <span>View Deal</span>
             <ArrowRight className="w-3.5 h-3.5" />

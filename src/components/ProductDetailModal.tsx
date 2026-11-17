@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Product, StoreName, RetailerOffer, ShadeOption } from '../types';
 import { PriceHistoryChart } from './PriceHistoryChart';
+import { PriceStrip } from './PriceStrip';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -76,21 +77,21 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 md:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/50 flex items-center justify-center p-3 sm:p-5 md:p-6"
       onClick={onClose}
     >
       <div
-        className="relative bg-white w-full max-w-5xl rounded-3xl shadow-2xl border border-rose-100 overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="relative bg-white w-full max-w-5xl rounded-xl shadow-xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Sticky Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-rose-100 bg-white/90 backdrop-blur-md sticky top-0 z-20">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-rose-100 bg-white sticky top-0 z-20">
           <div className="flex items-center gap-3">
             <span className="font-serif font-bold text-lg sm:text-xl text-stone-900">
               Skinora Price Intelligence
             </span>
             <span className="hidden sm:inline text-xs text-stone-400">·</span>
-            <span className="hidden sm:inline text-xs font-semibold text-rose-700 uppercase tracking-wide">
+            <span className="hidden sm:inline text-xs font-semibold text-rose-700">
               {product.brand}
             </span>
           </div>
@@ -134,7 +135,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-4/3 sm:aspect-square bg-gradient-to-br from-rose-50/60 to-stone-50 rounded-2xl border border-rose-100/90 overflow-hidden flex items-center justify-center p-6">
+              <div className="relative aspect-4/3 sm:aspect-square bg-stone-50 rounded-xl border border-stone-200 overflow-hidden flex items-center justify-center p-6">
                 <img
                   src={product.imageURL}
                   alt={product.title}
@@ -149,8 +150,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                 {/* Lowest price indicator */}
                 {lowestOffer && (
-                  <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-200" />
+                  <div className="absolute top-4 left-4 bg-emerald-400 text-stone-950 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-stone-950" />
                     <span>Best Price: ₹{lowestOffer.price} on {lowestOffer.storeName}</span>
                   </div>
                 )}
@@ -172,7 +173,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       <button
                         key={shade.name}
                         onClick={() => setSelectedShadeIndex(idx)}
-                        className={`w-7 h-7 rounded-full transition-transform border-2 relative shadow-xs ${
+                        className={`w-7 h-7 rounded-full transition-transform border-2 relative ${
                           selectedShadeIndex === idx
                             ? 'scale-115 border-rose-600 ring-2 ring-rose-200'
                             : 'border-white hover:scale-105'
@@ -193,11 +194,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenVirtualTryOn(product, selectedShade || undefined)}
-                      className="w-full mt-3 py-2 px-3 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
+                      className="w-full mt-3 py-2 px-3 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                     >
                       <Camera className="w-3.5 h-3.5" />
                       <span>Try on {selectedShade?.name || 'this shade'} with Camera</span>
-                      <span className="bg-white/20 text-white text-[9px] px-1 rounded uppercase font-extrabold tracking-wider">
+                      <span className="bg-white/20 text-white text-[9px] px-1 rounded font-extrabold">
                         Live AR
                       </span>
                     </button>
@@ -209,7 +210,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* Product Meta & Highlights Column */}
             <div className="lg:col-span-7 space-y-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-rose-800 uppercase tracking-widest mb-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-rose-800 mb-1.5">
                   <span>{product.brand}</span>
                   <span>·</span>
                   <span>{product.category}</span>
@@ -244,7 +245,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('history')}
-                    className="text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-2xs"
+                    className="text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors"
                   >
                     <TrendingDown className="w-3.5 h-3.5 text-rose-600" />
                     <span>View 30d/90d Price History &amp; Verify Discount</span>
@@ -263,7 +264,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Skin-Type Suitability Tags */}
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-stone-700">
                   Skin Suitability:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -288,7 +289,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Key Highlights list */}
               <div className="space-y-1.5 pt-2">
-                <span className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-stone-700">
                   Key Benefits & Formulation:
                 </span>
                 <ul className="text-xs text-stone-600 space-y-1">
@@ -302,7 +303,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* Price Drop Alert Inline Setter */}
-              <div className="bg-gradient-to-r from-rose-50/90 via-pink-50/50 to-white rounded-xl p-4 border border-rose-200/80 space-y-2.5">
+              <div className="bg-rose-50 rounded-xl p-4 border border-rose-200/80 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Bell className="w-4 h-4 text-rose-600" />
@@ -330,7 +331,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors whitespace-nowrap shadow-xs"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors whitespace-nowrap"
                   >
                     {alertSaved ? 'Saved Target!' : 'Set Target Alert'}
                   </button>
@@ -371,7 +372,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             >
               <TrendingDown className="w-4 h-4 text-rose-600" />
               <span>Price History</span>
-              <span className="text-[10px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+              <span className="text-[10px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">
                 30d &amp; 90d Recharts
               </span>
             </button>
@@ -407,10 +408,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 )}
               </div>
 
+              <PriceStrip size="lg" offers={product.offers} />
+
               {/* Responsive Table / Cards */}
-              <div className="overflow-x-auto border border-rose-100 rounded-2xl bg-white shadow-xs">
+              <div className="overflow-x-auto border border-stone-200 rounded-xl bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-rose-50/60 text-stone-600 font-semibold uppercase tracking-wider text-[11px] border-b border-rose-100">
+                  <thead className="bg-rose-50/60 text-stone-600 font-semibold text-[11px] border-b border-rose-100">
                     <tr>
                       <th className="py-3 px-4">Retailer</th>
                       <th className="py-3 px-4">Price</th>
@@ -437,12 +440,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               <span
                                 className={`w-7 h-7 rounded-md flex items-center justify-center font-bold text-xs ${
                                   offer.storeName === 'Nykaa'
-                                    ? 'bg-pink-100 text-[#E80071]'
+                                    ? 'bg-stone-100 text-stone-800'
                                     : offer.storeName === 'Sephora'
                                     ? 'bg-stone-900 text-white'
                                     : offer.storeName === 'Dot & Key'
                                     ? 'bg-teal-100 text-teal-800'
-                                    : 'bg-rose-100 text-[#FF3F6C]'
+                                    : 'bg-rose-100 text-rose-800'
                                 }`}
                               >
                                 {offer.storeName[0]}
@@ -514,9 +517,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 href={offer.productUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold text-xs transition-all shadow-xs ${
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold text-xs transition-colors ${
                                   isBestPrice
-                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                    ? 'bg-emerald-400 hover:bg-emerald-300 text-stone-950'
                                     : 'bg-stone-900 hover:bg-stone-800 text-white'
                                 }`}
                               >
@@ -553,7 +556,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
           {/* Tab 3: Ingredients & Clinical Formulation */}
           {activeTab === 'ingredients' && (
-            <div className="bg-stone-50/70 rounded-2xl p-6 border border-stone-200/80 space-y-4">
+            <div className="bg-stone-50 rounded-xl p-6 border border-stone-200 space-y-4">
               <h3 className="font-semibold text-stone-900 text-sm">
                 Full Formulation & Ingredients
               </h3>
@@ -564,7 +567,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 {product.ingredients.map((ing, i) => (
                   <span
                     key={i}
-                    className="bg-white px-3 py-1 rounded-md text-xs font-medium text-stone-700 border border-stone-200 shadow-xs"
+                    className="bg-white px-3 py-1 rounded-md text-xs font-medium text-stone-700 border border-stone-200"
                   >
                     {ing}
                   </span>
