@@ -2,6 +2,7 @@ import React from 'react';
 import { Heart, Star, Camera } from 'lucide-react';
 import { Product } from '../types';
 import { PriceStrip } from './PriceStrip';
+import { displayTitle, displayBrand } from '../utils/display';
 
 interface ProductCardProps {
   product: Product;
@@ -29,6 +30,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     : product.offers[0];
 
   const maxSavings = highestOffer ? highestOffer.price - lowestOffer.price : 0;
+  const title = displayTitle(product.title);
+  const brand = displayBrand(product);
   const canTryOn =
     (product.shadeOptions || product.category === 'Lipsticks' || product.category === 'Makeup') &&
     onOpenVirtualTryOn;
@@ -38,7 +41,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="relative w-full aspect-4/3 bg-stone-100 overflow-hidden flex items-center justify-center p-4">
         <img
           src={product.imageURL}
-          alt={product.title}
+          alt={title}
           referrerPolicy="no-referrer"
           onError={(e) => {
             if (product.secondaryImageURL && e.currentTarget.src !== product.secondaryImageURL) {
@@ -63,20 +66,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       <div className="p-4 flex flex-col flex-grow gap-3">
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-rose-700">{product.brand}</span>
+          {brand && <span className="text-xs font-semibold text-rose-700">{brand}</span>}
           <button
             type="button"
             onClick={() => onSelect(product)}
             className="text-left font-serif text-base font-semibold text-stone-900 line-clamp-2 hover:text-rose-700 transition-colors"
-            title={product.title}
+            title={title}
           >
-            {product.title}
+            {title}
           </button>
           <div className="flex items-center gap-1.5 text-xs text-stone-600">
-            <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
-            <span className="font-medium">{product.rating}</span>
-            <span className="text-stone-500">({product.reviewsCount})</span>
-            <span aria-hidden="true">·</span>
+            {product.rating > 0 && (
+              <>
+                <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
+                <span className="font-medium">{product.rating}</span>
+                <span className="text-stone-500">({product.reviewsCount})</span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <span className="truncate">{product.skinType.slice(0, 2).join(' · ')}</span>
             {product.volume && (
               <span className="font-mono text-xs text-stone-500 ml-auto shrink-0">{product.volume}</span>

@@ -18,6 +18,7 @@ import {
 import { Product, StoreName, RetailerOffer, ShadeOption } from '../types';
 import { PriceHistoryChart } from './PriceHistoryChart';
 import { PriceStrip } from './PriceStrip';
+import { displayTitle, displayBrand, storeHref, SAMPLE_NOTE } from '../utils/display';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -73,6 +74,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
+  const title = displayTitle(product.title);
+  const brand = displayBrand(product);
+
   const selectedShade = product.shadeOptions ? product.shadeOptions[selectedShadeIndex] : null;
 
   return (
@@ -90,10 +94,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <span className="font-serif font-bold text-lg sm:text-xl text-stone-900">
               Skinora Price Intelligence
             </span>
-            <span className="hidden sm:inline text-xs text-stone-400">·</span>
-            <span className="hidden sm:inline text-xs font-semibold text-rose-700">
-              {product.brand}
-            </span>
+            {brand && (
+              <>
+                <span className="hidden sm:inline text-xs text-stone-400">·</span>
+                <span className="hidden sm:inline text-xs font-semibold text-rose-700">
+                  {brand}
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -138,7 +146,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="relative aspect-4/3 sm:aspect-square bg-stone-50 rounded-xl border border-stone-200 overflow-hidden flex items-center justify-center p-6">
                 <img
                   src={product.imageURL}
-                  alt={product.title}
+                  alt={title}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     if (product.secondaryImageURL && e.currentTarget.src !== product.secondaryImageURL) {
@@ -211,8 +219,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div className="lg:col-span-7 space-y-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-rose-800 mb-1.5">
-                  <span>{product.brand}</span>
-                  <span>·</span>
+                  {brand && (
+                    <>
+                      <span>{brand}</span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span>{product.category}</span>
                   {product.volume && (
                     <>
@@ -223,17 +235,21 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
 
                 <h1 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 leading-snug mb-3">
-                  {product.title}
+                  {title}
                 </h1>
 
                 {/* Ratings & reviews */}
                 <div className="flex items-center gap-3 text-xs text-stone-600 mb-4">
-                  <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded text-amber-800 font-semibold border border-amber-200/60">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                    <span>{product.rating}</span>
-                  </div>
-                  <span>{product.reviewsCount.toLocaleString()} verified customer reviews</span>
-                  <span>·</span>
+                  {product.rating > 0 && (
+                    <>
+                      <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded text-amber-800 font-semibold border border-amber-200/60">
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                        <span>{product.rating}</span>
+                      </div>
+                      <span>{product.reviewsCount.toLocaleString()} verified customer reviews</span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="text-emerald-700 font-medium flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     100% Genuine Retailers
@@ -359,7 +375,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   : 'border-transparent text-stone-500 hover:text-stone-800'
               }`}
             >
-              <span>Live Retailer Price Grid</span>
+              <span>Retailer Price Grid</span>
             </button>
             <button
               type="button"
@@ -389,17 +405,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </button>
           </div>
 
-          {/* Tab 1: Live Retailer Comparison Table */}
+          {/* Tab 1: Retailer Comparison Table */}
           {activeTab === 'comparison' && (
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base font-semibold text-stone-900">
-                    Live Offers across Nykaa, Sephora, Dot & Key, and Myntra
+                    Offers across stores
                   </h3>
-                  <p className="text-xs text-stone-500">
-                    Direct store prices updated frequently. Click to shop directly on retailer portals.
-                  </p>
                 </div>
                 {maxSavings > 0 && (
                   <div className="bg-emerald-50 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-lg border border-emerald-200 self-start sm:self-auto">
@@ -408,7 +421,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 )}
               </div>
 
-              <PriceStrip size="lg" offers={product.offers} />
+              <PriceStrip size="lg" offers={product.offers} hrefFor={(o) => storeHref(o.storeName, product)} />
+              <p className="text-xs text-stone-500">{SAMPLE_NOTE}</p>
 
               {/* Responsive Table / Cards */}
               <div className="overflow-x-auto border border-stone-200 rounded-xl bg-white">
@@ -514,7 +528,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           <td className="py-3.5 px-4 text-right">
                             {offer.inStock ? (
                               <a
-                                href={offer.productUrl}
+                                href={storeHref(offer.storeName, product)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold text-xs transition-colors ${

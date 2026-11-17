@@ -194,10 +194,11 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
             <div className="mt-4">
               <PriceStrip offers={featured.offers} size="lg" />
+              <p className="mt-2 text-xs text-stone-500">Sample prices. Open a store to see today's price.</p>
             </div>
             {cheapest && (
               <p className="mt-4 text-sm text-stone-700">
-                Cheapest today: <span className="font-mono font-semibold">₹{cheapest.price}</span> at{' '}
+                Lowest sample price: <span className="font-mono font-semibold">₹{cheapest.price}</span> at{' '}
                 {cheapest.storeName}
               </p>
             )}

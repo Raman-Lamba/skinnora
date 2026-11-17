@@ -11,6 +11,8 @@ import { VirtualTryOnModal } from './components/VirtualTryOnModal';
 import { PriceComparisonScannerModal } from './components/PriceComparisonScannerModal';
 import { Footer } from './components/Footer';
 import { INITIAL_PRODUCTS } from './data/mockProducts';
+import { useInfiniteCatalog, useDebounced } from './hooks/useInfiniteCatalog';
+import { SAMPLE_NOTE } from './utils/display';
 import {
   Product,
   FilterState,
@@ -43,7 +45,7 @@ const OFFLINE_NOTE = 'Working offline: changes saved on this device';
 import { SlidersHorizontal, Sparkles, AlertCircle, RotateCcw } from 'lucide-react';
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [localProducts, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   // Filters State
@@ -58,6 +60,18 @@ export default function App() {
     inStockOnly: false,
     sortBy: 'lowestPrice',
   });
+
+  // Curated products first, then Open Beauty Facts pages as the user scrolls.
+  const debouncedQuery = useDebounced(filters.searchQuery.trim().slice(0, 60), 400);
+  const debouncedCategory = useDebounced(filters.category, 400);
+  const catalog = useInfiniteCatalog({
+    category: debouncedCategory === 'All' ? undefined : debouncedCategory,
+    q: debouncedQuery || undefined,
+  });
+  const products = useMemo(() => {
+    const seen = new Set(localProducts.map((p) => p.id));
+    return [...localProducts, ...catalog.items.filter((p) => !seen.has(p.id))];
+  }, [localProducts, catalog.items]);
 
   // UI Drawers & Modals
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
@@ -390,7 +404,7 @@ export default function App() {
             </div>
 
             {/* Empty State */}
-            {filteredProducts.length === 0 ? (
+            {filteredProducts.length === 0 && !catalog.loading && !catalog.hasMore ? (
               <div className="bg-white rounded-xl border border-stone-200 p-12 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
                   <AlertCircle className="w-6 h-6" />
@@ -424,6 +438,8 @@ export default function App() {
               </div>
             ) : (
               /* Product Grid */
+              <>
+              <p className="text-xs text-stone-500 mb-3">{SAMPLE_NOTE}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredProducts.map((product) => (
                   <ProductCard
@@ -436,6 +452,38 @@ export default function App() {
                   />
                 ))}
               </div>
+              </>
+            )}
+
+            <div ref={catalog.sentinelRef} />
+            {catalog.loading && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mt-4" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="bg-white rounded-xl border border-stone-200 overflow-hidden animate-pulse">
+                    <div className="aspect-4/3 bg-stone-100" />
+                    <div className="p-4 space-y-2">
+                      <div className="h-3 w-1/3 bg-stone-100 rounded" />
+                      <div className="h-4 w-4/5 bg-stone-100 rounded" />
+                      <div className="h-10 bg-stone-100 rounded" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {catalog.error && (
+              <div className="mt-4 flex items-center justify-center gap-3 text-xs text-stone-500">
+                <span>{catalog.error}</span>
+                <button
+                  type="button"
+                  onClick={catalog.retry}
+                  className="px-3 py-1.5 bg-white border border-stone-300 rounded-lg font-semibold text-stone-700 hover:bg-stone-100 transition-colors"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+            {!catalog.hasMore && !catalog.error && !catalog.loading && filteredProducts.length > 0 && (
+              <p className="mt-6 text-center text-xs text-stone-500">You&apos;ve seen everything for these filters.</p>
             )}
           </div>
         </div>

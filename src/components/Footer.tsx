@@ -151,6 +151,13 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="pt-8 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-600 gap-4">
           <p>© {new Date().getFullYear()} Skinora. Independent beauty & cosmetics price comparison.</p>
           <p>
+            Product data:{' '}
+            <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-rose-700">
+              Open Beauty Facts
+            </a>{' '}
+            (ODbL)
+          </p>
+          <p>
             All brand trademarks (Nykaa, Sephora, Dot & Key, Myntra) belong to their respective owners.
           </p>
         </div>

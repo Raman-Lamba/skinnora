@@ -24,6 +24,7 @@ import {
   StoreName,
 } from '../types';
 import { scanProduct } from '../services/api';
+import { storeHref } from '../utils/display';
 import {
   compareProductPrices,
   POPULAR_SCAN_SAMPLES,
@@ -266,7 +267,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
               Cross-Referencing Multi-Store Beauty Feeds
             </h3>
             <p className="text-sm text-rose-600 font-medium animate-pulse max-w-md">
-              {scanStepText || 'Scanning live retailers...'}
+              {scanStepText || 'Comparing stores...'}
             </p>
           </div>
         )}
@@ -280,7 +281,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 <div className="space-y-2 max-w-xl">
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                    <span>Best Price Verified</span>
+                    <span>Lowest Sample Price</span>
                     <span aria-hidden="true">·</span>
                     <span>Cheapest Store: {comparisonResult.bestStoreName}</span>
                   </div>
@@ -326,7 +327,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                   </div>
 
                   <a
-                    href={comparisonResult.lowestOffer.productUrl}
+                    href={storeHref(comparisonResult.lowestOffer.storeName, comparisonResult.product)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-6 py-3.5 bg-emerald-400 hover:bg-emerald-300 text-stone-950 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors"
@@ -428,7 +429,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                   All 6 Stores Ranked by Final Cost (Lowest First)
                 </h4>
                 <span className="text-xs text-stone-500">
-                  Prices include verified coupons & delivery speed
+                  Sample prices. Open a store to see today's price.
                 </span>
               </div>
 
@@ -515,7 +516,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                         </div>
 
                         <a
-                          href={offer.productUrl}
+                          href={storeHref(offer.storeName, comparisonResult.product)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
@@ -588,7 +589,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 Never Overpay for Cosmetics Again
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Paste any product URL from Nykaa, Myntra, Amazon, Sephora, or Tira — or type any product name. We will compare every store and tell you the exact lowest cost retailer in real-time.
+                Paste any product URL from Nykaa, Myntra, Amazon, Sephora, or Tira — or type any product name. We will compare sample prices across stores and point you to the lowest.
               </p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import type { WishlistItem, NotificationAlert, ScannedProductComparison } from '../types';
+import type { WishlistItem, NotificationAlert, ScannedProductComparison, Product, ProductCategory } from '../types';
 
 const USER_KEY = 'skinora_user_id';
 
@@ -42,3 +42,9 @@ export const scanProduct = (query: string) =>
   api<ScannedProductComparison>('/api/scan', json('POST', { query }));
 export const askAdvisor = (input: { skinType: string; concerns: string[]; prompt?: string }) =>
   api<{ summary: string; productIds: string[] }>('/api/advisor', json('POST', input));
+export const fetchCatalog = ({ page, category, q }: { page: number; category?: ProductCategory; q?: string }) => {
+  const params = new URLSearchParams({ page: String(page) });
+  if (category) params.set('category', category);
+  if (q) params.set('q', q);
+  return api<{ items: Product[]; page: number; hasMore: boolean; degraded?: boolean }>(`/api/catalog?${params}`);
+};
