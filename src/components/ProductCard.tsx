@@ -43,6 +43,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           src={product.imageURL}
           alt={title}
           referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             if (product.secondaryImageURL && e.currentTarget.src !== product.secondaryImageURL) {
               e.currentTarget.src = product.secondaryImageURL;

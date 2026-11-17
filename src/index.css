@@ -71,11 +71,12 @@
 input, textarea { caret-color: var(--color-rose-600); }
 
 /* PriceStrip: the signature "pop" — one authored moment */
+/* transform only (composite); the shadow is static so no paint per frame */
 @keyframes pop-cell {
-  from { transform: scale(0.94); box-shadow: none; }
-  to   { transform: scale(1);    box-shadow: 0 2px 6px rgb(143 74 28 / 0.25); }
+  from { transform: scale(0.94); }
+  to   { transform: scale(1); }
 }
-.strip-pop { animation: pop-cell 450ms var(--ease-out-expo) both; }
+.strip-pop { box-shadow: 0 2px 6px rgb(143 74 28 / 0.25); animation: pop-cell 250ms var(--ease-out-expo) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

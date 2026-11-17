@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { FilterSidebar } from './components/FilterSidebar';
@@ -138,9 +138,12 @@ export default function App() {
     return Array.from(new Set(products.map((p) => p.brand))).sort();
   }, [products]);
 
+  // Order already on screen; reset only when filters/sort change.
+  const shownOrder = useRef<{ filters: FilterState; ids: string[] }>({ filters, ids: [] });
+
   // Filtering & Sorting Logic
   const filteredProducts = useMemo(() => {
-    return products
+    const sorted = products
       .filter((p) => {
         // Search query
         if (filters.searchQuery.trim()) {
@@ -229,6 +232,20 @@ export default function App() {
         }
         return 0;
       });
+
+    // Infinite scroll: keep cards already shown in place and append new ones (sorted among
+    // themselves) so loaded pages never shove existing cards around or replay their animation.
+    const prev = shownOrder.current;
+    let next = sorted;
+    if (prev.filters === filters) {
+      const rank = new Map(prev.ids.map((id, i) => [id, i]));
+      next = [
+        ...sorted.filter((p) => rank.has(p.id)).sort((a, b) => rank.get(a.id)! - rank.get(b.id)!),
+        ...sorted.filter((p) => !rank.has(p.id)),
+      ];
+    }
+    shownOrder.current = { filters, ids: next.map((p) => p.id) };
+    return next;
   }, [products, filters]);
 
   // Wishlist handlers
