@@ -116,10 +116,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onOpenVirtualTryOn!(product);
               }}
               className="py-2 px-3 text-sm font-semibold border border-stone-300 text-stone-800 hover:bg-stone-100 rounded-lg transition-colors flex items-center gap-1.5 shrink-0"
-              title="Camera Virtual Try-On"
+              title="Analyse your face in Face Studio"
             >
               <Camera className="w-4 h-4" />
-              <span>Try on</span>
+              <span>Style it</span>
             </button>
           )}
         </div>

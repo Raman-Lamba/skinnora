@@ -393,7 +393,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                     className="flex-1 sm:flex-none px-3 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                   >
                     <Camera className="w-3.5 h-3.5" />
-                    <span>Try On with Camera</span>
+                    <span>Style it in Face Studio</span>
                   </button>
                 )}
 

@@ -43,6 +43,10 @@ import {
 
 const CATEGORY_SLUGS: (ProductCategory | 'All')[] = ['Skincare', 'Lipsticks', 'Serums', 'Makeup', 'Haircare', 'Personal Hygiene'];
 const slugOf = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
+const catFromHash = () => {
+  const slug = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  return CATEGORY_SLUGS.find((c) => slugOf(c) === slug) ?? 'All';
+};
 const OFFLINE_NOTE = 'Working offline: changes saved on this device';
 import { SlidersHorizontal, Sparkles, AlertCircle, RotateCcw } from 'lucide-react';
 
@@ -53,7 +57,7 @@ export default function App() {
   // Filters State
   const [filters, setFilters] = useState<FilterState>({
     searchQuery: '',
-    category: 'All',
+    category: catFromHash(),
     brand: 'All',
     selectedStore: 'All',
     skinType: 'All',
@@ -64,10 +68,6 @@ export default function App() {
   });
 
   // Each category is its own page (#/skincare, #/lipsticks, #/serums); hash and filter stay in sync.
-  const catFromHash = () => {
-    const slug = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-    return CATEGORY_SLUGS.find((c) => slugOf(c) === slug) ?? 'All';
-  };
   useEffect(() => {
     const onHash = () => {
       const cat = catFromHash();
@@ -344,6 +344,7 @@ export default function App() {
         onOpenVirtualTryOn={() => handleOpenVirtualTryOn()}
         onOpenPriceScanner={() => handleOpenPriceScanner()}
         activeNav={filters.category}
+        dark={!isCategoryPage}
       />
 
       {/* Category pages get a plain title; the home page keeps the hero */}
@@ -359,14 +360,6 @@ export default function App() {
       {!isCategoryPage && <Hero
         searchQuery={filters.searchQuery}
         setSearchQuery={(query) => setFilters((prev) => ({ ...prev, searchQuery: query }))}
-        selectedCategory={filters.category}
-        setSelectedCategory={(category) =>
-          setFilters((prev) => ({ ...prev, category }))
-        }
-        selectedStore={filters.selectedStore}
-        setSelectedStore={(store) =>
-          setFilters((prev) => ({ ...prev, selectedStore: store }))
-        }
         onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
         totalProductsCount={filteredProducts.length}
         onSelectProduct={(p) => setSelectedProduct(p)}
@@ -565,7 +558,6 @@ export default function App() {
         onClose={() => setIsAiAssistantOpen(false)}
         products={products}
         onSelectProduct={(p) => setSelectedProduct(p)}
-        onNotice={setNotice}
       />
 
       {/* Floating Price Drop Toast Notification */}
@@ -579,7 +571,7 @@ export default function App() {
         }}
       />
 
-      {/* Virtual Camera Try-On Studio Modal */}
+      {/* Face Studio: camera face reading + gender-aware looks */}
       <VirtualTryOnModal
         isOpen={isVirtualTryOnOpen}
         onClose={() => setIsVirtualTryOnOpen(false)}

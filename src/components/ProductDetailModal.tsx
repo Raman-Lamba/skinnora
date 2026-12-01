@@ -205,10 +205,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       className="w-full mt-3 py-2 px-3 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                     >
                       <Camera className="w-3.5 h-3.5" />
-                      <span>Try on {selectedShade?.name || 'this shade'} with Camera</span>
-                      <span className="bg-white/20 text-white text-[9px] px-1 rounded font-extrabold">
-                        Live AR
-                      </span>
+                      <span>Style {selectedShade?.name || 'this shade'} in Face Studio</span>
                     </button>
                   )}
                 </div>
