@@ -111,7 +111,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               title="Copy product comparison link"
             >
               {copiedLink ? (
-                <Check className="w-4 h-4 text-emerald-600" />
+                <Check className="w-4 h-4 text-rose-600" />
               ) : (
                 <Share2 className="w-4 h-4" />
               )}
@@ -239,15 +239,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <div className="flex items-center gap-3 text-xs text-stone-600 mb-4">
                   {product.rating > 0 && (
                     <>
-                      <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded text-amber-800 font-semibold border border-amber-200/60">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                      <div className="flex items-center gap-1 bg-stone-100 px-2 py-0.5 rounded text-stone-800 font-semibold border border-stone-200">
+                        <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-500" />
                         <span>{product.rating}</span>
                       </div>
                       <span>{product.reviewsCount.toLocaleString()} verified customer reviews</span>
                       <span>·</span>
                     </>
                   )}
-                  <span className="text-emerald-700 font-medium flex items-center gap-1">
+                  <span className="text-rose-700 font-medium flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     100% Genuine Retailers
                   </span>
@@ -455,7 +455,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     : offer.storeName === 'Sephora'
                                     ? 'bg-stone-900 text-white'
                                     : offer.storeName === 'Dot & Key'
-                                    ? 'bg-teal-100 text-teal-800'
+                                    ? 'bg-rose-200 text-rose-900'
                                     : 'bg-rose-100 text-rose-800'
                                 }`}
                               >
@@ -509,8 +509,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           {/* Stock Status */}
                           <td className="py-3.5 px-4">
                             {offer.inStock ? (
-                              <span className="inline-flex items-center gap-1 text-emerald-700 font-medium text-xs">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              <span className="inline-flex items-center gap-1 text-rose-700 font-medium text-xs">
+                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                                 In Stock
                               </span>
                             ) : (

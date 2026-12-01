@@ -10,8 +10,6 @@ interface HeaderProps {
   onOpenVirtualTryOn?: () => void;
   onOpenPriceScanner?: () => void;
   activeNav: string;
-  // Home page: forest header that continues the dark hero.
-  dark?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -22,7 +20,7 @@ const NAV_ITEMS = [
 ];
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600';
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400';
 
 export const Header: React.FC<HeaderProps> = ({
   wishlist,
@@ -32,25 +30,17 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenVirtualTryOn,
   onOpenPriceScanner,
   activeNav,
-  dark = false,
 }) => {
   const unreadAlerts = notifications.filter((n) => !n.read).length;
 
-  const t = dark
-    ? {
-        bar: 'bg-[#13261d] border-white/10 text-[#efe6d8]', word: 'text-[#efe6d8]',
-        active: 'text-[#efe6d8] underline decoration-2 decoration-[#ff6b5b] underline-offset-[6px]',
-        link: 'text-[#efe6d8]/70 hover:text-[#efe6d8]', strong: 'text-[#efe6d8] hover:text-white',
-        icon: 'text-[#efe6d8]/80 hover:bg-white/10 hover:text-[#efe6d8]',
-        cta: 'bg-[#efe6d8] text-[#13261d] hover:bg-white rounded-full', badge: 'bg-[#ff6b5b] text-[#13261d]',
-      }
-    : {
-        bar: 'bg-white border-stone-200 text-stone-800', word: 'text-stone-900',
-        active: 'text-rose-700 underline decoration-2 decoration-rose-600 underline-offset-[6px]',
-        link: 'text-stone-700 hover:text-rose-700', strong: 'text-rose-700 hover:text-rose-800',
-        icon: 'text-stone-700 hover:bg-rose-50',
-        cta: 'bg-rose-600 text-white hover:bg-rose-700 rounded-lg', badge: 'bg-rose-600 text-white',
-      };
+  // One dark ink header on every page, matching the home hero.
+  const t = {
+    bar: 'bg-stone-950 border-white/10 text-stone-100', word: 'text-stone-100',
+    active: 'text-stone-100 underline decoration-2 decoration-emerald-400 underline-offset-[6px]',
+    link: 'text-stone-100/70 hover:text-stone-100', strong: 'text-stone-100 hover:text-white',
+    icon: 'text-stone-100/80 hover:bg-white/10 hover:text-stone-100',
+    cta: 'bg-stone-100 text-stone-950 hover:bg-white rounded-full', badge: 'bg-emerald-400 text-stone-950',
+  };
 
   const badge =
     `absolute -top-0.5 -right-0.5 ${t.badge} text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center`;
@@ -66,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="1" y="7" width="6" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <rect x="9" y="7" width="6" height="10" rx="1.5" fill={dark ? "#ff6b5b" : "#f9a35a"} />
+              <rect x="9" y="7" width="6" height="10" rx="1.5" fill="#ff6b5b" />
               <rect x="17" y="7" width="6" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
             <span>Skinora</span>

@@ -409,7 +409,7 @@ export const PriceComparisonScannerModal: React.FC<PriceComparisonScannerModalPr
                 >
                   {addedToCatalog ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-rose-600" />
                       <span>Added to Catalog</span>
                     </>
                   ) : (

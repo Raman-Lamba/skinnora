@@ -344,7 +344,6 @@ export default function App() {
         onOpenVirtualTryOn={() => handleOpenVirtualTryOn()}
         onOpenPriceScanner={() => handleOpenPriceScanner()}
         activeNav={filters.category}
-        dark={!isCategoryPage}
       />
 
       {/* Category pages get a plain title; the home page keeps the hero */}
@@ -352,7 +351,7 @@ export default function App() {
         <section className="bg-white border-b border-stone-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <a href="#/" className="text-xs font-semibold text-rose-700 hover:underline">← All products</a>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">{filters.category}</h1>
+            <h1 className="font-display uppercase tracking-tight text-5xl sm:text-6xl text-stone-900 mt-2">{filters.category}</h1>
             <p className="text-sm text-stone-600 mt-1">Compare prices across Nykaa, Sephora, Dot &amp; Key and Myntra.</p>
           </div>
         </section>
@@ -386,7 +385,7 @@ export default function App() {
             {/* Top Toolbar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-2xl font-semibold text-stone-900">
+                <span className="font-display uppercase tracking-tight text-3xl text-stone-900">
                   {filteredProducts.length} Products Found
                 </span>
                 {filters.category !== 'All' && (

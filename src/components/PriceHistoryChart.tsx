@@ -58,14 +58,14 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
 
   // Color schemes for stores
   const storeColors: Record<StoreName | 'lowest', string> = {
-    Nykaa: '#4f7a65',
-    Sephora: '#2d2b27',
-    'Dot & Key': '#66927c',
-    Myntra: '#7a8aa8',
-    Amazon: '#F59E0B',
-    Tira: '#8B5CF6',
-    'Official Store': '#2563EB',
-    lowest: '#f9a35a',
+    Nykaa: '#3d5f6c',
+    Sephora: '#17232a',
+    'Dot & Key': '#7c9ca7',
+    Myntra: '#a29b91',
+    Amazon: '#a0bbc6',
+    Tira: '#545a5d',
+    'Official Store': '#2b4753',
+    lowest: '#ff6b5b',
   };
 
   // Genuine Discount Verification Engine
@@ -103,7 +103,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   } else if (isBelowAverage) {
     verificationData = {
       statusBadge: 'Verified Good Deal',
-      badgeStyle: 'bg-sky-50 text-sky-800 border-sky-300',
+      badgeStyle: 'bg-rose-50 text-rose-800 border-rose-300',
       headline: `Real Discount — Saving ₹${currentAvg - currentLowestPrice} Below Trend`,
       detail: `At ₹${currentLowestPrice}, the price is lower than the ${timeRange}-day average of ₹${currentAvg}. It is an authentic saving, though deeper price drops have occurred previously.`,
       authenticityScore: 82,
@@ -112,7 +112,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   } else {
     verificationData = {
       statusBadge: 'Standard Retail Price',
-      badgeStyle: 'bg-amber-50 text-amber-800 border-amber-300',
+      badgeStyle: 'bg-stone-100 text-stone-700 border-stone-300',
       headline: 'Regular Baseline Price — No Deep Markdown Active',
       detail: `Current price of ₹${currentLowestPrice} is at or above the historical average of ₹${currentAvg}. Consider setting a Price Drop Alert below ₹${analytics.allTimeLow + Math.round((currentAvg - analytics.allTimeLow) * 0.3)} for festive sales.`,
       authenticityScore: 65,
@@ -186,8 +186,8 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             >
               {verificationData.verdictType === 'all_time_low' && <Award className="w-3.5 h-3.5 text-emerald-700" />}
               {verificationData.verdictType === 'genuine_discount' && <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />}
-              {verificationData.verdictType === 'moderate' && <CheckCircle2 className="w-3.5 h-3.5 text-sky-700" />}
-              {verificationData.verdictType === 'regular' && <AlertCircle className="w-3.5 h-3.5 text-amber-700" />}
+              {verificationData.verdictType === 'moderate' && <CheckCircle2 className="w-3.5 h-3.5 text-rose-700" />}
+              {verificationData.verdictType === 'regular' && <AlertCircle className="w-3.5 h-3.5 text-stone-600" />}
               <span>{verificationData.statusBadge}</span>
             </span>
 
@@ -299,7 +299,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#f9a35a]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff6b5b]" />
           <span>Lowest Daily Price</span>
         </button>
 
@@ -312,7 +312,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#4f7a65]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#3d5f6c]" />
           <span>Nykaa</span>
         </button>
 
@@ -325,7 +325,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#2d2b27]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#17232a]" />
           <span>Sephora</span>
         </button>
 
@@ -338,7 +338,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#66927c]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#7c9ca7]" />
           <span>Dot &amp; Key</span>
         </button>
 
@@ -351,7 +351,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
               : 'bg-white text-stone-400 border-stone-200 opacity-60'
           }`}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#7a8aa8]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#a29b91]" />
           <span>Myntra</span>
         </button>
       </div>
@@ -360,17 +360,17 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
       <div className="h-72 sm:h-80 w-full pt-2">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 15, right: 15, left: -15, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e1ded7" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7e0d5" />
             <XAxis
               dataKey="date"
               tickLine={false}
-              axisLine={{ stroke: '#e1ded7' }}
-              tick={{ fontSize: 11, fill: '#6f6b63' }}
+              axisLine={{ stroke: '#e7e0d5' }}
+              tick={{ fontSize: 11, fill: '#6b6a66' }}
             />
             <YAxis
               tickLine={false}
-              axisLine={{ stroke: '#e1ded7' }}
-              tick={{ fontSize: 11, fill: '#6f6b63' }}
+              axisLine={{ stroke: '#e7e0d5' }}
+              tick={{ fontSize: 11, fill: '#6b6a66' }}
               tickFormatter={(value) => `₹${value}`}
               domain={['auto', 'auto']}
             />
@@ -413,13 +413,13 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             {/* Reference Line: All-Time Record Low */}
             <ReferenceLine
               y={analytics.allTimeLow}
-              stroke="#f9a35a"
+              stroke="#ff6b5b"
               strokeDasharray="4 4"
               strokeWidth={1.5}
               label={{
                 value: `Record Low: ₹${analytics.allTimeLow}`,
                 position: 'top',
-                fill: '#b8632a',
+                fill: '#b23a2b',
                 fontSize: 10,
                 fontWeight: 600,
               }}
@@ -428,13 +428,13 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
             {/* Reference Line: Time Period Average */}
             <ReferenceLine
               y={currentAvg}
-              stroke="#9c978d"
+              stroke="#a29b91"
               strokeDasharray="3 3"
               strokeWidth={1.25}
               label={{
                 value: `${timeRange}d Avg: ₹${currentAvg}`,
                 position: 'bottom',
-                fill: '#6f6b63',
+                fill: '#6b6a66',
                 fontSize: 10,
               }}
             />

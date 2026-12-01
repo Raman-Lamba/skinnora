@@ -191,7 +191,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({ isOpen, on
                 <div className="w-full max-w-xs space-y-2" aria-live="polite">
                   {SCAN_STEPS.map((s, i) => (
                     <div key={s} className={`flex items-center gap-2 text-xs transition-opacity duration-300 ${i <= step ? 'opacity-100' : 'opacity-30'}`}>
-                      {i < step ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> : (
+                      {i < step ? <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" /> : (
                         <span className={`w-4 h-4 rounded-full border-2 shrink-0 ${i === step ? 'border-rose-500 border-t-transparent animate-spin' : 'border-stone-300'}`} />
                       )}
                       <span className="text-stone-700">{s}</span>
@@ -208,7 +208,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({ isOpen, on
               <motion.div key="result" className="space-y-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <motion.div {...fade(0)} className="rounded-2xl p-4 text-white bg-gradient-to-br from-rose-600 to-rose-800">
                   <p className="text-[11px] uppercase tracking-wider text-rose-100">Your skin profile</p>
-                  <h3 className="font-serif text-xl font-bold mt-0.5">{result.profileName}</h3>
+                  <h3 className="font-editorial text-3xl leading-tight mt-0.5">{result.profileName}</h3>
                   <p className="text-xs text-rose-100 mt-1">
                     {skinType} · {undertone} undertone · Fitzpatrick {result.fitzpatrick} · {climate}
                   </p>
@@ -235,9 +235,9 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({ isOpen, on
                     <p className="font-bold text-emerald-900 mb-1.5 flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> Look for</p>
                     {result.heroIngredients.map((x) => <p key={x} className="text-emerald-800">{x}</p>)}
                   </div>
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
-                    <p className="font-bold text-amber-900 mb-1.5 flex items-center gap-1"><Ban className="w-3.5 h-3.5" /> Go easy on</p>
-                    {result.avoid.map((x) => <p key={x} className="text-amber-800">{x}</p>)}
+                  <div className="rounded-xl border border-stone-200 bg-stone-100 p-3">
+                    <p className="font-bold text-stone-900 mb-1.5 flex items-center gap-1"><Ban className="w-3.5 h-3.5" /> Go easy on</p>
+                    {result.avoid.map((x) => <p key={x} className="text-stone-700">{x}</p>)}
                   </div>
                 </motion.div>
 
@@ -297,7 +297,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({ isOpen, on
                         onClick={() => open(p!.product)}
                         className={`w-full text-left p-3 rounded-lg border flex items-center gap-3 text-xs ${when === 'AM' ? 'bg-rose-50 border-rose-200' : 'bg-stone-50 border-stone-200'}`}
                       >
-                        <Icon className={`w-4 h-4 shrink-0 ${when === 'AM' ? 'text-rose-700' : 'text-indigo-600'}`} />
+                        <Icon className={`w-4 h-4 shrink-0 ${when === 'AM' ? 'text-rose-700' : 'text-rose-500'}`} />
                         <div className="flex-1 min-w-0">
                           <span className="text-[10px] text-stone-500 font-semibold block">{when} · Step {i % 2 + 1}: {label}</span>
                           <span className="font-semibold text-stone-800 line-clamp-1">{displayTitle(p!.product.title)}</span>
@@ -309,7 +309,7 @@ export const AiBeautyAssistant: React.FC<AiBeautyAssistantProps> = ({ isOpen, on
                 )}
 
                 <motion.div {...fade(9)} className="rounded-xl bg-stone-50 border border-stone-200 p-3 text-xs space-y-1.5">
-                  <p className="font-bold text-stone-800 flex items-center gap-1"><Lightbulb className="w-3.5 h-3.5 text-amber-500" /> Tips for you</p>
+                  <p className="font-bold text-stone-800 flex items-center gap-1"><Lightbulb className="w-3.5 h-3.5 text-emerald-500" /> Tips for you</p>
                   {result.tips.map((t) => <p key={t} className="text-stone-600">{t}</p>)}
                 </motion.div>
                 <p className="text-[10px] text-stone-400">For guidance only, not medical advice. Patch-test new products.</p>

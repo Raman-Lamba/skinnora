@@ -172,7 +172,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3, ease: EASE }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl h-full sm:h-[88vh] bg-[#faf6f1] sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row"
+        className="relative w-full max-w-5xl h-full sm:h-[88vh] bg-stone-50 sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row"
       >
         {/* Camera */}
         <div className="relative md:w-[46%] h-[42vh] md:h-auto bg-stone-950 shrink-0 overflow-hidden">
@@ -247,7 +247,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                 <ArrowLeft className="w-4 h-4" /> Start over
               </button>
             ) : <span className="text-[11px] uppercase tracking-[0.3em] text-stone-500">Skinora</span>}
-            <span className="font-serif italic text-stone-800">Face Studio</span>
+            <span className="font-editorial italic text-stone-800">Face Studio</span>
             <button onClick={onClose} aria-label="Close" className="p-1.5 rounded-full text-stone-500 hover:text-stone-900 hover:bg-stone-200/60">
               <X className="w-5 h-5" />
             </button>
@@ -257,7 +257,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
             <AnimatePresence mode="wait">
               {phase === 'ask' && (
                 <motion.section key="ask" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-4 sm:py-8">
-                  <motion.h2 {...rise(0)} className="font-serif text-3xl sm:text-4xl text-stone-900 leading-tight">Who are we styling today?</motion.h2>
+                  <motion.h2 {...rise(0)} className="font-editorial text-3xl sm:text-4xl text-stone-900 leading-tight">Who are we styling today?</motion.h2>
                   <motion.p {...rise(1)} className="text-sm text-stone-500 mt-2">We'll read your face and match looks and products to you.</motion.p>
                   {pinned && (
                     <motion.p {...rise(1)} className="text-xs text-stone-500 mt-2">
@@ -273,7 +273,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                         className="group w-full flex items-center justify-between py-5 text-left"
                       >
                         <span>
-                          <span className="block font-serif text-2xl text-stone-900 group-hover:translate-x-1 transition-transform duration-300">{a.title}</span>
+                          <span className="block font-editorial text-2xl text-stone-900 group-hover:translate-x-1 transition-transform duration-300">{a.title}</span>
                           <span className="block text-xs text-stone-500 mt-0.5">{a.sub}</span>
                         </span>
                         <ChevronRight className="w-5 h-5 text-stone-400 group-hover:text-stone-900 group-hover:translate-x-1 transition-[color,transform] duration-300" />
@@ -285,14 +285,14 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
 
               {(phase === 'ready' || scanning) && (
                 <motion.section key="ready" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-4 sm:py-8">
-                  <motion.h2 {...rise(0)} className="font-serif text-3xl text-stone-900">Let's read your face</motion.h2>
+                  <motion.h2 {...rise(0)} className="font-editorial text-3xl text-stone-900">Let's read your face</motion.h2>
                   <motion.p {...rise(1)} className="text-sm text-stone-500 mt-2">
                     Face a window or soft light and remove glasses if you can. Nothing is uploaded; the analysis happens on your device.
                   </motion.p>
                   <ol className="mt-8 space-y-3" aria-live="polite">
                     {SCAN_STEPS.map((s, i) => (
                       <motion.li key={s} {...rise(i + 2)} className={`flex items-center gap-3 text-sm transition-opacity duration-300 ${!scanning || i <= step ? 'opacity-100' : 'opacity-35'}`}>
-                        {scanning && i < step ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : (
+                        {scanning && i < step ? <CheckCircle2 className="w-4 h-4 text-rose-600" /> : (
                           <span className={`w-4 h-4 rounded-full border ${scanning && i === step ? 'border-stone-900 border-t-transparent animate-spin' : 'border-stone-300'}`} />
                         )}
                         <span className="text-stone-700">{s}</span>
@@ -310,7 +310,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                     </div>
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.25em] text-stone-400">Your face reading</p>
-                      <p className="font-serif text-2xl text-stone-900 leading-tight">{face.depth}, {face.undertone.toLowerCase()} undertone</p>
+                      <p className="font-editorial text-2xl text-stone-900 leading-tight">{face.depth}, {face.undertone.toLowerCase()} undertone</p>
                       <p className="text-xs text-stone-500 mt-0.5 flex items-center gap-1.5">
                         <span className="w-3 h-3 rounded-full ring-1 ring-stone-300" style={{ background: face.hex }} /> {face.shape} face shape
                       </p>
@@ -341,7 +341,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
 
                   <motion.ul {...rise(3)} className="space-y-1.5">
                     {face.tips.map((t) => (
-                      <li key={t} className="text-xs text-stone-600 flex gap-2"><Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />{t}</li>
+                      <li key={t} className="text-xs text-stone-600 flex gap-2"><Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />{t}</li>
                     ))}
                   </motion.ul>
 
@@ -353,7 +353,7 @@ export const VirtualTryOnModal: React.FC<VirtualTryOnModalProps> = ({
                         className={`relative shrink-0 pb-2.5 text-sm transition-colors ${i === lookIndex ? 'text-stone-900' : 'text-stone-400 hover:text-stone-700'}`}
                       >
                         {l.name}
-                        {i === face.bestLook && <span className="ml-1.5 text-[9px] uppercase tracking-wider text-amber-700">Best for you</span>}
+                        {i === face.bestLook && <span className="ml-1.5 text-[9px] uppercase tracking-wider text-emerald-700">Best for you</span>}
                         {i === lookIndex && <motion.span layoutId="look-underline" className="absolute left-0 right-0 -bottom-px h-0.5 bg-stone-900" />}
                       </button>
                     ))}

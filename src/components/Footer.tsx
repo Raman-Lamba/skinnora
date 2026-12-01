@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex items-center gap-2">
               <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
                 <rect x="1" y="9" width="7" height="10" rx="2" className="fill-none stroke-rose-600" strokeWidth="1.5" />
-                <rect x="10.5" y="9" width="7" height="10" rx="2" fill="#f9a35a" />
+                <rect x="10.5" y="9" width="7" height="10" rx="2" fill="#ff6b5b" />
                 <rect x="20" y="9" width="7" height="10" rx="2" className="fill-none stroke-rose-600" strokeWidth="1.5" />
               </svg>
               <span className="text-xl font-serif font-bold text-stone-900 tracking-tight">
