@@ -16,7 +16,7 @@ interface HeroProps {
   onOpenPriceScanner?: (initialQuery?: string) => void;
 }
 
-const MODEL_IMAGE = '/src/assets/images/model_face.jpg';
+const MODEL_IMAGE = '/images/model_face.jpg';
 
 // Three colours: studio blue (sampled from the photo's backdrop), cream + ink for type,
 // and coral as the accent (~190° from the blue), used only on one word, the CTA and prices.
@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({
       />
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: GRAIN }} />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[46vh] lg:pt-20 pb-8 lg:min-h-[calc(100vh-3.5rem)] lg:max-h-[960px] flex flex-col">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[46vh] lg:pt-20 pb-8 lg:min-h-[min(100vh_-_3.5rem,860px)] flex flex-col">
         <div className="flex-1 lg:max-w-[50%]">
           <motion.p {...rise(0)} className="text-xs font-semibold uppercase tracking-[0.3em]">
             Skincare · Makeup · Haircare

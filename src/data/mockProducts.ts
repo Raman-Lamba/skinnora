@@ -1,18 +1,18 @@
 import { Product } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_beauty_collection_1793868074660.jpg';
-export const SERUM_IMAGE = '/src/assets/images/product_serum_glow_1793868075056.jpg';
-export const LIPSTICK_IMAGE = '/src/assets/images/product_matte_lipstick_1793868075396.jpg';
-export const MOISTURIZER_IMAGE = '/src/assets/images/product_gel_moisturizer_1793868075938.jpg';
-export const FOUNDATION_IMAGE = '/src/assets/images/liquid_foundation_bottle_1793868742806.jpg';
-export const DEODORANT_IMAGE = '/src/assets/images/deodorant_rollon_bottle_1793868743740.jpg';
-export const LIP_MASK_IMAGE = '/src/assets/images/lip_mask_pot_1793868744427.jpg';
-export const HAIR_OIL_IMAGE = '/src/assets/images/hair_oil_amber_flacon_1793868745485.jpg';
-export const LIQUID_LIPSTICK_IMAGE = '/src/assets/images/liquid_matte_ink_tube_1793868744842.jpg';
-export const DOT_AND_KEY_JAR = '/src/assets/images/dot_and_key_jar_1793869216917.jpg';
-export const MAYBELLINE_MATTE_INK = '/src/assets/images/maybelline_lipstick_1793869218749.jpg';
-export const SEPHORA_LIP = '/src/assets/images/sephora_collection_lip_1793869218477.jpg';
-export const LAKME_CREAM = '/src/assets/images/lakme_lumi_cream_1793869219043.jpg';
+export const HERO_IMAGE = '/images/hero_beauty_collection_1793868074660.jpg';
+export const SERUM_IMAGE = '/images/product_serum_glow_1793868075056.jpg';
+export const LIPSTICK_IMAGE = '/images/product_matte_lipstick_1793868075396.jpg';
+export const MOISTURIZER_IMAGE = '/images/product_gel_moisturizer_1793868075938.jpg';
+export const FOUNDATION_IMAGE = '/images/liquid_foundation_bottle_1793868742806.jpg';
+export const DEODORANT_IMAGE = '/images/deodorant_rollon_bottle_1793868743740.jpg';
+export const LIP_MASK_IMAGE = '/images/lip_mask_pot_1793868744427.jpg';
+export const HAIR_OIL_IMAGE = '/images/hair_oil_amber_flacon_1793868745485.jpg';
+export const LIQUID_LIPSTICK_IMAGE = '/images/liquid_matte_ink_tube_1793868744842.jpg';
+export const DOT_AND_KEY_JAR = '/images/dot_and_key_jar_1793869216917.jpg';
+export const MAYBELLINE_MATTE_INK = '/images/maybelline_lipstick_1793869218749.jpg';
+export const SEPHORA_LIP = '/images/sephora_collection_lip_1793869218477.jpg';
+export const LAKME_CREAM = '/images/lakme_lumi_cream_1793869219043.jpg';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {
