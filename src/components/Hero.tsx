@@ -89,14 +89,10 @@ export const Hero: React.FC<HeroProps> = ({
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[46vh] lg:pt-20 pb-8 lg:min-h-[min(100vh_-_3.5rem,860px)] flex flex-col">
         <div className="flex-1 lg:max-w-[50%]">
-          <motion.p {...rise(0)} className="text-xs font-semibold uppercase tracking-[0.3em]">
-            Skincare · Makeup · Haircare
-          </motion.p>
-
           <motion.h1
             {...rise(1)}
-            className="mt-3 font-display uppercase leading-[0.88] tracking-tight text-[clamp(5rem,13vw,11.5rem)]"
-            style={{ color: CREAM, textShadow: '0 2px 30px rgba(14,28,36,0.18)' }}
+            className="font-display uppercase leading-[0.9] tracking-[0.005em] text-[clamp(5.75rem,15vw,13rem)] [-webkit-text-stroke:0.018em_currentColor]"
+            style={{ color: CREAM, filter: 'drop-shadow(0 4px 24px rgba(14,28,36,0.18))' }}
           >
             Glow
             <span className="block">
