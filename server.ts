@@ -14,8 +14,9 @@ if (process.env.NODE_ENV !== 'production') {
   app.use(vite.middlewares);
 } else {
   const dist = path.resolve('dist');
-  app.use(express.static(dist));
-  app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  app.use(express.static(dist, { extensions: ['html'] })); // /skincare -> skincare.html
+  // Every real page has its own HTML file now, so anything else is a genuine 404.
+  app.use((_req, res) => res.status(404).sendFile(path.join(dist, '404.html')));
 }
 
 const port = Number(process.env.PORT) || 3000;

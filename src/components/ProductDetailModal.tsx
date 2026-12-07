@@ -231,9 +231,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   )}
                 </div>
 
-                <h1 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 leading-snug mb-3">
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 leading-snug mb-3">
                   {title}
-                </h1>
+                </h2>
 
                 {/* Ratings & reviews */}
                 <div className="flex items-center gap-3 text-xs text-stone-600 mb-4">

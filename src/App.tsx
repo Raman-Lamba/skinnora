@@ -43,21 +43,29 @@ import {
 
 const CATEGORY_SLUGS: (ProductCategory | 'All')[] = ['Skincare', 'Lipsticks', 'Serums', 'Makeup', 'Haircare', 'Personal Hygiene'];
 const slugOf = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
-const catFromHash = () => {
-  const slug = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  return CATEGORY_SLUGS.find((c) => slugOf(c) === slug) ?? 'All';
+const catFromSlug = (slug: string) => CATEGORY_SLUGS.find((c) => slugOf(c) === slug.toLowerCase()) ?? 'All';
+// Old links used #/skincare; move them to the real path before the first render.
+if (window.location.hash.startsWith('#/')) {
+  window.history.replaceState(null, '', pathFor(window.location.hash.slice(2).replace(/\/$/, '')));
+}
+const catFromPath = () => catFromSlug(window.location.pathname.replace(/^\/|\/$/g, ''));
+const productFromPath = () => {
+  const slug = slugFromProductPath(window.location.pathname);
+  return (slug && INITIAL_PRODUCTS.find((p) => productSlug(p.id) === slug)) || null;
 };
+const setMeta = (sel: string, attr: string, value: string) => document.querySelector(sel)?.setAttribute(attr, value);
 const OFFLINE_NOTE = 'Working offline: changes saved on this device';
 import { SlidersHorizontal, Sparkles, AlertCircle, RotateCcw } from 'lucide-react';
+import { seoFor, pathFor, productPath, productSeo, slugFromProductPath, productSlug, GUIDES } from './seo';
 
 export default function App() {
   const [localProducts, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(productFromPath);
 
   // Filters State
   const [filters, setFilters] = useState<FilterState>({
     searchQuery: '',
-    category: catFromHash(),
+    category: catFromPath(),
     brand: 'All',
     selectedStore: 'All',
     skinType: 'All',
@@ -67,22 +75,54 @@ export default function App() {
     sortBy: 'lowestPrice',
   });
 
-  // Each category is its own page (#/skincare, #/lipsticks, #/serums); hash and filter stay in sync.
+  // Each category is its own page (/skincare, /lipsticks, /serums); URL and filter stay in sync.
   useEffect(() => {
-    const onHash = () => {
-      const cat = catFromHash();
+    const sync = () => {
+      const product = productFromPath();
+      setSelectedProduct(product);
+      if (product) return; // a product page keeps the category underneath it
+      const cat = catFromPath();
       setFilters((prev) => (prev.category === cat ? prev : { ...prev, category: cat, searchQuery: '' }));
       window.scrollTo(0, 0);
     };
-    window.addEventListener('hashchange', onHash);
-    onHash();
-    return () => window.removeEventListener('hashchange', onHash);
+    // In-app links to category pages switch without a full page reload.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (!a || a.origin !== window.location.origin || a.target || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const slug = a.pathname.replace(/^\/|\/$/g, '');
+      if (slug && catFromSlug(slug) === 'All') return;
+      e.preventDefault();
+      if (a.pathname !== window.location.pathname) window.history.pushState(null, '', a.pathname);
+      sync();
+    };
+    window.addEventListener('popstate', sync);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
   useEffect(() => {
-    if (catFromHash() !== filters.category) {
-      window.location.hash = filters.category === 'All' ? '#/' : `#/${slugOf(filters.category)}`;
+    const slug = filters.category === 'All' ? '' : slugOf(filters.category);
+    const shareable = selectedProduct && INITIAL_PRODUCTS.some((p) => p.id === selectedProduct.id) ? selectedProduct : null;
+    const want = shareable ? productPath(shareable.id) : pathFor(slug);
+    const onProduct = !!slugFromProductPath(window.location.pathname);
+    if (window.location.pathname !== want) {
+      if (shareable && onProduct) window.history.replaceState({ product: true }, '', want); // product to product
+      else if (shareable) window.history.pushState({ product: true }, '', want); // opened a product
+      else if (onProduct && window.history.state?.product) window.history.back(); // closed one we opened
+      else if (onProduct) window.history.replaceState(null, '', want); // closed one we landed on
+      else window.history.pushState(null, '', want); // changed category
     }
-  }, [filters.category]);
+    const page = shareable ? productSeo(shareable) : seoFor(slug);
+    const url = window.location.origin + want;
+    document.title = page.title;
+    setMeta('meta[name="description"]', 'content', page.description);
+    setMeta('meta[property="og:title"]', 'content', page.title);
+    setMeta('meta[property="og:description"]', 'content', page.description);
+    setMeta('meta[property="og:url"]', 'content', url);
+    setMeta('link[rel="canonical"]', 'href', url);
+  }, [filters.category, selectedProduct]);
   const isCategoryPage = filters.category !== 'All';
 
   // Curated products first, then Open Beauty Facts pages as the user scrolls.
@@ -350,9 +390,20 @@ export default function App() {
       {isCategoryPage && (
         <section className="bg-white border-b border-stone-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <a href="#/" className="text-xs font-semibold text-rose-700 hover:underline">← All products</a>
+            <a href="/" className="text-xs font-semibold text-rose-700 hover:underline">← All products</a>
             <h1 className="font-display uppercase tracking-tight text-5xl sm:text-6xl text-stone-900 mt-2">{filters.category}</h1>
-            <p className="text-sm text-stone-600 mt-1">Compare prices across Nykaa, Sephora, Dot &amp; Key and Myntra.</p>
+            <p className="text-sm text-stone-600 mt-1 max-w-2xl">{seoFor(slugOf(filters.category)).description}</p>
+            {GUIDES[slugOf(filters.category)] && (
+              <details className="group mt-4 max-w-2xl">
+                <summary className="cursor-pointer list-none text-sm font-semibold text-stone-900 inline-flex items-center gap-1.5 hover:text-rose-700">
+                  <span className="transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+                  Buying guide: {GUIDES[slugOf(filters.category)].heading.replace(/^How to /, 'how to ')}
+                </summary>
+                <div className="mt-2 space-y-2 text-sm leading-relaxed text-stone-600">
+                  {GUIDES[slugOf(filters.category)].body.map((para) => <p key={para}>{para}</p>)}
+                </div>
+              </details>
+            )}
           </div>
         </section>
       )}

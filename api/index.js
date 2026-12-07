@@ -45340,16 +45340,16 @@ var ah = (fn) => (req, res, next) => {
 var import_express = __toESM(require_express2(), 1);
 
 // src/data/mockProducts.ts
-var SERUM_IMAGE = "/images/product_serum_glow_1793868075056.jpg";
-var LIPSTICK_IMAGE = "/images/product_matte_lipstick_1793868075396.jpg";
-var FOUNDATION_IMAGE = "/images/liquid_foundation_bottle_1793868742806.jpg";
-var DEODORANT_IMAGE = "/images/deodorant_rollon_bottle_1793868743740.jpg";
-var LIP_MASK_IMAGE = "/images/lip_mask_pot_1793868744427.jpg";
-var HAIR_OIL_IMAGE = "/images/hair_oil_amber_flacon_1793868745485.jpg";
-var DOT_AND_KEY_JAR = "/images/dot_and_key_jar_1793869216917.jpg";
-var MAYBELLINE_MATTE_INK = "/images/maybelline_lipstick_1793869218749.jpg";
-var SEPHORA_LIP = "/images/sephora_collection_lip_1793869218477.jpg";
-var LAKME_CREAM = "/images/lakme_lumi_cream_1793869219043.jpg";
+var SERUM_IMAGE = "/images/aurora-luna_face-serum.jpg";
+var LIPSTICK_IMAGE = "/images/roselynne_matte-lipstick.jpg";
+var FOUNDATION_IMAGE = "/images/aura-beauty_liquid-foundation.jpg";
+var DEODORANT_IMAGE = "/images/lumiere_deodorant-roll-on.jpg";
+var LIP_MASK_IMAGE = "/images/seraphine_strawberry-lip-mask.jpg";
+var HAIR_OIL_IMAGE = "/images/aurelia_golden-hair-serum.jpg";
+var DOT_AND_KEY_JAR = "/images/dot-and-key_hydrating-night-cream.jpg";
+var MAYBELLINE_MATTE_INK = "/images/maybelline_superstay-matte-ink.jpg";
+var SEPHORA_LIP = "/images/sephora-collection_lip-gloss.jpg";
+var LAKME_CREAM = "/images/lakme_rose-gold-highlighter-cream.jpg";
 var INITIAL_PRODUCTS = [
   {
     id: "prod-dot-key-cica-serum",

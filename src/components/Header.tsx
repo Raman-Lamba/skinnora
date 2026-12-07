@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between gap-6 h-14">
           {/* Wordmark with 3-cell strip mark */}
           <a
-            href="#/"
+            href="/"
             className={`flex items-center gap-2 font-serif text-xl font-bold ${t.word} whitespace-nowrap shrink-0 ${focusRing}`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
               return (
                 <a
                   key={category}
-                  href={category === 'All' ? '#/' : `#/${category.toLowerCase()}`}
+                  href={category === 'All' ? '/' : `/${category.toLowerCase()}`}
                   aria-current={active ? 'page' : undefined}
                   className={`whitespace-nowrap shrink-0 transition-colors ${focusRing} ${
 active ? t.active : t.link}`}

@@ -16,7 +16,7 @@ interface HeroProps {
   onOpenPriceScanner?: (initialQuery?: string) => void;
 }
 
-const MODEL_IMAGE = '/images/model_face.jpg';
+const MODEL_IMAGE = '/images/skinora_hero-model.jpg';
 
 // Three colours: studio blue (sampled from the photo's backdrop), cream + ink for type,
 // and coral as the accent (~190° from the blue), used only on one word, the CTA and prices.
